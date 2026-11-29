@@ -73,8 +73,10 @@ states, with a wavenumber grid of 0.5~cm$^{-1}$. The two
 \flag{--inp-extra} lines choose the diagonalisation of the polyads
 instead of the spectral method; for polyads of a few hundred to a few
 thousand states it is much faster.
-\item \file{submit\_all.sh} runs the jobs one after the other, 4
-threads each.
+\item With \opt{spectral}~$=0$ a job uses one core (the
+diagonalisation has no OpenMP threads), so \file{submit\_all.sh} runs
+four jobs at once on the 4 cores of the \texttt{laptop} profile
+(since 2026.11.8; before, one after the other).
 \item \prog{anh\_assemble.py} gives the spectra at 0, 100, 200 and
 300~K, with \file{thermal\_T*\_components.dat} along a, b, c.
 \end{itemize}
@@ -484,7 +486,9 @@ phase~1 files of the base directory, the job's \file{quantafile}, its
 method, \opt{computeground}, the starting states and the grid), and the
 script \file{run.sh} (\file{run.slurm} on a Slurm cluster).
 \item[\file{submit\_all.sh}] Starts the jobs, in order of increasing
-energy.
+energy: on a cluster one \prog{sbatch} per job; on a laptop as many jobs
+at once as their cores fit in the \texttt{cores} of the profile
+(\texttt{submit\_all.sh -{}-cores N} for another number).
 \item[\file{manifest.json}] The grid, the profile and the energy range of
 every job, read by step~3.
 \end{description}
@@ -495,7 +499,9 @@ ANHBIN=CODEDIR sh jobs/submit_all.sh
 where \texttt{ANHBIN} is the directory of the programs (not needed if
 they are in \texttt{PATH}, for example from a module). A job that has
 finished a phase leaves \file{phase2a.done} or \file{phase2b.done}, and
-skips that phase if it is started again.
+skips that phase if it is started again. On a laptop a job that fails
+does not stop the others: \file{submit\_all.sh} names it at the end,
+and running it again runs only what is missing.
 
 \paragraph{Options.}
 \begin{description}
@@ -514,7 +520,29 @@ wavenumber grid: 0 to 7000~cm$^{-1}$ in steps of 0.05~cm$^{-1}$ by
 default.
 \item[\texttt{--inp-extra}] More \texttt{key = value} lines for the
 \file{inp} of every job.
+\item[\texttt{--mpi-procs}] MPI processes of phase~2b in the jobs with
+\opt{spectral}~$=0$ (default: the profile's \texttt{mpi\_procs}, else
+1). See \emph{Cores of a job} below.
 \end{description}
+
+\paragraph{Cores of a job.} \prog{anh\_jobs.py} reads the final
+\file{inp} of each job (with the \texttt{--inp-extra} lines) and gives it
+the cores it uses:
+\begin{itemize}
+\item \opt{spectral}~$=1$ (the default of the jobs): phase~2b runs as one
+MPI process with the \texttt{cores} of the profile as OpenMP threads;
+\item \opt{spectral}~$=0$: the diagonalisation uses no OpenMP threads, so
+phase~2b runs as \texttt{-{}-mpi-procs} processes of one thread, by
+default one core per job, and the jobs run side by side;
+\item phase~2a always runs on one core.
+\end{itemize}
+On Slurm these are the \texttt{-{}-ntasks} and \texttt{-{}-cpus-per-task}
+of \file{run.slurm}; \file{manifest.json} records them for every job.
+More than one process per job gives the same spectra except for the last
+printed digit of a few values (another ScaLAPACK process grid): on a
+benzonitrile job with polyads of up to 8174 states, 4 processes were
+2.2 times faster than one, so for many jobs four jobs of one core each
+finish sooner than one job of four processes after another.
 
 \paragraph{How long it takes.} With the phases of version 2026.11.6
 (these runs: \texttt{git 925b5e0}, the same code), on the cluster of the authors (nodes of
@@ -535,11 +563,11 @@ in \file{tools/profiles/}, or anywhere else given by its path:
  "kind": "slurm",
  "partition": "dcgp_usr_prod",
  "account": "CHANGE_ME",
- "threads": 8,
+ "cores": 8,
  "time": "24:00:00",
  "mem": "16G",
  "states_per_job": 50,
- "mpirun": "srun -n 1 --cpu-bind=none",
+ "mpirun": "srun -n {np} --cpu-bind=none",
  "setup": ["module load anharmonicaos"],
  "bindir": ""
 }
@@ -548,6 +576,13 @@ in \file{tools/profiles/}, or anywhere else given by its path:
 \texttt{partition}, \texttt{account}, \texttt{qos}, \texttt{mem} and
 \texttt{time} become \texttt{\#SBATCH} lines; ask for memory with
 \texttt{mem} on clusters that otherwise give a job the whole node.
+\texttt{cores} are the cores of a job of the spectral method
+(\texttt{threads} in profiles of 2026.11.7 and earlier, still read);
+\texttt{mpirun} starts the programs, with \texttt{\{np\}} for the number
+of processes (a launcher without \texttt{\{np\}} still works with one
+process); \texttt{mpi\_procs}, if given, is the default of
+\texttt{-{}-mpi-procs}. With \texttt{mem}, which is per job, a node takes
+as many jobs as their cores and memory allow.
 \texttt{setup} holds the lines that prepare the environment (modules),
 \texttt{bindir} the directory of the programs (empty: \texttt{PATH}).
 A Slurm job must be submitted from its own directory
