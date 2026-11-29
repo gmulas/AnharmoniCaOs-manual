@@ -81,7 +81,10 @@ four jobs at once on the 4 cores of the \texttt{laptop} profile
 300~K, with \file{thermal\_T*\_components.dat} along a, b, c.
 \end{itemize}
 With version 2026.11.6 the whole script took 286~s on a laptop
-(2026.11.7 gives the same files). At 200
+(2026.11.7 gives the same files). With the \prog{anh\_jobs.py} of
+2026.11.8, which runs four jobs of one core at once, \file{submit\_all.sh}
+took 95~s instead of 257~s (phases 2a and 2b of \texttt{git 925b5e0} in
+both runs). At 200
 and 300~K \prog{anh\_assemble.py} warns that 0.14\,\% and 0.71\,\% of
 the Boltzmann weight is in energy bins near E$_\mathrm{max}$ that are
 incomplete, and leaves them out.
@@ -542,7 +545,12 @@ More than one process per job gives the same spectra except for the last
 printed digit of a few values (another ScaLAPACK process grid): on a
 benzonitrile job with polyads of up to 8174 states, 4 processes were
 2.2 times faster than one, so for many jobs four jobs of one core each
-finish sooner than one job of four processes after another.
+finish sooner than one job of four processes after another. With a BLAS
+library built with OpenMP (for example Debian's \texttt{openblas64-openmp}),
+which follows \texttt{OMP\_NUM\_THREADS}, the jobs with
+\opt{spectral}~$=0$ of version 2026.11.7 and earlier ran BLAS with the
+threads of the profile; with one thread the last printed digit of a few
+values of their histograms changes.
 
 \paragraph{How long it takes.} With the phases of version 2026.11.6
 (these runs: \texttt{git 925b5e0}, the same code), on the cluster of the authors (nodes of
