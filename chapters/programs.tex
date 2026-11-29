@@ -1361,6 +1361,11 @@ keeps (with version 2026.11.7 and earlier, add
 \texttt{-{}-env OMP\_NUM\_THREADS=8} instead, the threads of the profile).
 Add \texttt{-{}-bind} for the file systems of the jobs and of the phase~1
 directory if they are not mounted by default.
+From version 2026.11.8, the variables \texttt{FASE2A} and
+\texttt{FASE2B}, which replace the programs of a run of
+\file{submit\_all.sh}, may also be a command of several words, e.g.
+\texttt{FASE2A="apptainer exec IMG.sif thermal\_anharmonicity\_fase2a"};
+a value that is an existing file is taken as one path, spaces included.
 
 \paragraph{Weights and sampling blocks.} A line of a quantafile may end
 with a weight after the number of repeats (Section~\ref{sec:files-in});
