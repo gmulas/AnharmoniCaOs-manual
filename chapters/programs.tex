@@ -1350,12 +1350,15 @@ anhp sh jobs/submit_all.sh
 \end{lstlisting}
 With Apptainer and a Slurm profile, \file{submit\_all.sh} runs on the
 host and each job starts the container. Write the container in the
-\texttt{mpirun} entry of the profile, with the threads of the profile,
-and leave \texttt{bindir} empty:
+\texttt{mpirun} entry of the profile, and leave \texttt{bindir} empty:
 \begin{lstlisting}
-"mpirun": "apptainer exec --cleanenv --env OMP_NUM_THREADS=8 /path/anharmonicaos-2026.11.7.sif mpirun -np 1 --bind-to none",
+"mpirun": "apptainer exec --cleanenv /path/anharmonicaos-2026.11.8.sif mpirun -np {np} --bind-to none",
 "bindir": ""
 \end{lstlisting}
+The job scripts pass the threads of each phase into the container through
+\texttt{APPTAINERENV\_OMP\_NUM\_THREADS}, which \texttt{-{}-cleanenv}
+keeps (with version 2026.11.7 and earlier, add
+\texttt{-{}-env OMP\_NUM\_THREADS=8} instead, the threads of the profile).
 Add \texttt{-{}-bind} for the file systems of the jobs and of the phase~1
 directory if they are not mounted by default.
 
