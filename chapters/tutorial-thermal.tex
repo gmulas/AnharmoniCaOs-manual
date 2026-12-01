@@ -487,7 +487,12 @@ and writes, in \file{jobs/}:
 phase~1 files of the base directory, the job's \file{quantafile}, its
 \file{inp} (the base \file{inp} plus the lines that set the spectral
 method, \opt{computeground}, the starting states and the grid), and the
-script \file{run.sh} (\file{run.slurm} on a Slurm cluster).
+script \file{run.sh} (\file{run.slurm} on a Slurm cluster). These lines,
+and those of \texttt{--inp-extra}, replace the lines of the same options
+in the base \file{inp}, which are kept as comments. Up to version
+2026.11.8 they were only added after them, and a string option of the
+base \file{inp} kept its value: there, leave \opt{modepopfile} out of the
+base \file{inp} or set it to \texttt{"quantafile"}.
 \item[\file{submit\_all.sh}] Starts the jobs, in order of increasing
 energy: on a cluster one \prog{sbatch} per job; on a laptop as many jobs
 at once as their cores fit in the \texttt{cores} of the profile
