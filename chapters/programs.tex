@@ -892,7 +892,9 @@ REF (without the option the dipole derivatives come from \file{d000}, the
 cheaper method), and the other four files as without the option. The
 reference is not a stationary point of the cheaper method: \texttt{collect}
 prints its gradient along each mode, $F_k=\partial E/\partial q_k$ in
-cm$^{-1}$ (from the energies of the jobs at $\pm$step), a first estimate
+cm$^{-1}$ (from the energies of the jobs at $\pm$step; with
+\texttt{-{}-symmetry}, with or without \texttt{-{}-orient}, $F_k=0$ along the modes that are
+not totally symmetric, whose $-$step job is an image and is not computed), a first estimate
 $-F_k/\omega_k$ of the distance to the minimum of the cheaper method, and
 its harmonic wavenumbers along the modes of REF. The linear term is left
 out of the force field, since the better surface is stationary at the
