@@ -509,7 +509,12 @@ they are in \texttt{PATH}, for example from a module). A job that has
 finished a phase leaves \file{phase2a.done} or \file{phase2b.done}, and
 skips that phase if it is started again. On a laptop a job that fails
 does not stop the others: \file{submit\_all.sh} names it at the end,
-and running it again runs only what is missing.
+and running it again runs only what is missing. A job that fails says
+which phase failed and shows the last lines of \file{log2a} or
+\file{log2b}, where the programs write the reason, and of \file{err2a}
+or \file{err2b} (without their ``Parser warning: redefining symbol''
+lines, which an option given twice produces and which are not the
+reason).
 
 \paragraph{Options.}
 \begin{description}
