@@ -24,7 +24,9 @@ practical consequences.
 \item \emph{Syntax.} One option per line, \texttt{name = value}; strings in
   double quotes; \texttt{\#} starts a comment; a line ending with
   \texttt{\textbackslash} continues on the next one. Names are not case
-  sensitive.
+  sensitive. Give each option once: if a name appears twice, a number
+  takes the last value, but a string (a file name, \opt{histoutprefix})
+  the first.
 \item \emph{Defaults.} Every option has a default, and only the options
   that differ from it need to be given. The defaults are listed in
   Section~\ref{sec:options}.
