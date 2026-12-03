@@ -8,11 +8,13 @@
 set -e
 C=${1:?usage: run.sh CODEDIR BINDIR}; B=${2:?usage: run.sh CODEDIR BINDIR}
 E=$(cd "$(dirname "$0")" && pwd)
+# a phase that fails: the programs write the reason in their log, show its last lines
+fail() { echo "$1 failed, see $2:" >&2; grep -v '^[[:space:]]*$' "$2" | tail -n 5 | sed 's/^/  /' >&2; exit 1; }
 mkdir base
 cp "$E"/inp "$E"/quantafile "$E"/freqsfile base/
 for f in phi3file phi4file dmu2file dmu3file; do xz -dc "$E/$f.xz" > base/$f; done
 # step 0: phase 1 (resonances, effective Hamiltonian), once for all the jobs
-(cd base && "$B"/thermal_anharmonicity_fase1 > fase1.log && cp out.oct out.fase1.oct)
+(cd base && "$B"/thermal_anharmonicity_fase1 > fase1.log && cp out.oct out.fase1.oct) || fail "phase 1" base/fase1.log
 # step 1: every harmonic state up to 1012.5 cm-1, energy bins of 25 cm-1
 python3 "$C/tools/anh_sample.py" --inp base/inp --freqsfile base/freqsfile \
   --enum 1012.5 --emax 1012.5 --ehistmin -12.5 --ehiststep 25 --per-bin 100000 --blocks 1 \

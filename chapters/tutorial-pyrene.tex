@@ -53,7 +53,12 @@ thermal_anharmonicity_fase2a > fase2a.log
 mpirun -np 4 thermal_anharmonicity_fase2b > fase2b.log
 \end{lstlisting}
 (\file{run.sh} does the same, and keeps a copy of \file{out.oct} after each
-phase: \file{out.fase1.oct}, \file{out.fase2a.oct}, \file{out.fase2b.oct}.)
+phase: \file{out.fase1.oct}, \file{out.fase2a.oct}, \file{out.fase2b.oct}.
+If a phase fails, it stops and shows the last lines of that phase's log,
+where the programs write the reason.) Phase~2a does not run where it has
+already run: to try other options, start from a copy of the input files
+only, not of a directory with results (see
+Section~\ref{sec:run-fase2a}).
 The two thresholds can also be set from one variable,
 \begin{lstlisting}
 thres = 0.20

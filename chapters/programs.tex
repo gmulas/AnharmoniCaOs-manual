@@ -257,6 +257,11 @@ anh thermal_anharmonicity_fase2a > fase2a.log
 \ldots{} per starting state, with the Hamiltonian matrices of its polyads,
 and \file{polyadsizes}, \file{processedquantas}, \file{processeddirs}.
 With \opt{sizesonly}~$=1$, only \file{growthsizes}.
+If any of the last three files exists already, phase~2a stops at once
+with an error (``delete or move the processed modepops, dirs, and polyad
+sizes files'' in its log) and computes nothing: the results of the
+earlier run, histograms included, stay as they were. Run each variant
+in a new directory with a copy of the input files only.
 
 \section{\prog{thermal\_anharmonicity\_fase2b}}\label{sec:run-fase2b}
 
