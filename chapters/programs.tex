@@ -1509,7 +1509,11 @@ type, and the sum is written in \file{thermal\_T<T>\_envelope.dat}, with the
 same columns as the \file{\_components} file.
 \begin{itemize}
 \item \textbf{Envelope files:} two columns, the offset from the band
-  centre (cm$^{-1}$) and the intensity, at any step.
+  centre (cm$^{-1}$) and the intensity, at any step. Lines starting
+  with \texttt{\#} are comments; a line without two numbers (for
+  example what is left of a blank line after shifting the offsets with
+  \prog{awk}) is skipped, with a warning that names the file and the
+  first such line.
 \item \textbf{Temperature:} \texttt{\{T\}} in a file name is replaced
   by each temperature of \texttt{-{}-T}, so that each one gets its own
   contour, for example \texttt{a=pyrene\_a\_\{T\}K.dat}.
