@@ -383,10 +383,12 @@ template of the input of one job.
 reference geometry, which must therefore be a minimum converged as
 tightly as Gaussian's \texttt{opt=verytight} (largest gradient component
 $2\times10^{-6}$ atomic units). \texttt{prepare} prints the largest
-gradient component at the reference geometry, from the \file{.fchk} or
+gradient component at the reference geometry, from the \file{.fchk}, from
+the reference written by \texttt{anh\_fd\_pyscf.py -{}-ref} (below), or
 from the last convergence table of the output next to the reference
 (\file{.log} or \file{.out}; another one with \texttt{-{}-refout}), and
-warns above that limit. With the Cartesian gradient (the \file{.fchk}, or
+warns above that limit. With the Cartesian gradient (the \file{.fchk}, the
+reference of \texttt{anh\_fd\_pyscf.py}, or
 the \texttt{CARTESIAN GRADIENT} of an ORCA output) and a point group it
 also prints the totally symmetric part of the gradient and the rest. A
 gradient above the limit only in the rest means that the geometry is at
@@ -536,6 +538,12 @@ with them, by
 \begin{lstlisting}
 python3 CODEDIR/tools/anh_fd_pyscf.py --ref GEOM.xyz TEMPLATE REF.hess
 \end{lstlisting}
+\file{REF.hess} also holds the analytic Cartesian gradient at
+\file{GEOM.xyz} (with the grid response), from which \texttt{prepare}
+checks the reference geometry; the line printed by
+\texttt{anh\_fd\_pyscf.py} gives its largest component. A
+\file{REF.hess} written by an earlier version of the tool has no
+gradient, and the geometry is then not checked.
 
 The semi-quartic constants are second differences of Hessians divided by
 the square of the step (400 times the difference for the default step),
