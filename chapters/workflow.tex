@@ -111,6 +111,31 @@ pyrene $3.0\cdot10^6$ within two steps and about $10^{12}$ within four.
 These counts are upper bounds: phase~2a also needs every state on the way
 to be reachable within the credit.
 
+\paragraph{Bands in one direction.} The direction of each band in
+\file{bandlist} also decides which polyads are built. Phase~2a takes the
+destinations of a band of the starting state only in the directions in
+which the band is computed: with \texttt{down} only those below the
+starting state in harmonic energy, with \texttt{up} only those above (a
+destination at the same harmonic energy is always taken). The polyads
+above the starting state are the largest, so a run of emission only
+(every band \texttt{down}) costs much less. On state~26 of the pyrene
+sample of Chapter~\ref{ch:tut-thermal}, phase~2a builds 6 states instead
+of 14004, and phase~2b takes 6~s instead of 72~minutes with ScaLAPACK, or
+7~s instead of 101~s with \opt{spectral}~$=1$; the emission histograms
+are the same, byte for byte, as with every band \texttt{both}. Every
+path of phase~2b, the spectral method included, accepts any mix of
+directions, for example the fundamentals \texttt{up} and the other bands
+\texttt{down}. The spectral method then keeps one destination vector per
+direction, and costs about as much as with every band \texttt{both}.
+
+Phase~2a chooses on the harmonic energy, while phase~2b assigns each
+transition to absorption or emission by the sign of its anharmonic energy
+change. With \texttt{up} bands, a destination just below the starting
+state in harmonic energy, but with levels above it, is not built, and its
+weak absorption lines at a few cm$^{-1}$ are missing: on the same pyrene
+state, $4\times10^{-8}$ of the total absorption, all below 15~cm$^{-1}$.
+Keep the bands \texttt{both} if the lowest wavenumbers matter.
+
 \section{Phase 2b: diagonalisation and spectra}
 
 Phase 2b diagonalises the polyads (\opt{eigensolver}), or treats them
