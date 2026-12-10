@@ -120,10 +120,13 @@
   and the states $s + v$ of its bands (every fundamental, and the other
   bands of \file{bandlist} that are not \texttt{off}), each band taken
   in the direction that raises the harmonic energy (at equal energy, the
-  one whose first changed quantum number increases), each with total weight
+  one whose first changed quantum number increases) and only if the band
+  is computed in that direction (\texttt{both} or \texttt{up}), each with
+  total weight
   $n_\mathrm{rep}\,w/d_t$, where $d_t$ is the number of states that have
   $t$ among their targets: $t$ itself and the states $t - v$ with no
-  negative quanta, all at or below the harmonic energy of $t$. Summed over
+  negative quanta, all at or below the harmonic energy of $t$. With every
+  band \texttt{down}, $T_0(s)$ is $s$ alone. Summed over
   a sample with the right weights, it estimates without bias the sum of
   the local densities of states of the states of each harmonic bin, in
   every bin up to the top of the sample. The
@@ -134,7 +137,8 @@
   starting state is counted (its own local density of states).
 \item[\file{hist\_dos2}] Only with \opt{dosemax}~$>0$: the same as
   \file{hist\_dos}, but with the targets in both directions, $s$ and the
-  states $s \pm v$ of its bands, each with weight $n_\mathrm{rep}\,w/d_t^S$,
+  states $s \pm v$ of its bands ($s - v$ for the bands computed
+  downwards, \texttt{both} or \texttt{down}), each with weight $n_\mathrm{rep}\,w/d_t^S$,
   where $d_t^S$ counts the states of the sampled region (harmonic energy
   below \opt{dosemax}) that have $t$ among their targets. It is an
   unbiased estimate of the same sum in every bin below \opt{dosemax}, and
