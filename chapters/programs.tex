@@ -25,6 +25,7 @@ program & what it does & section \\
 \prog{orca2ac.py} & input files from an ORCA VPT2 job & \ref{sec:run-orca2ac} \\
 \prog{anh\_fd.py} & input files from one job per displaced geometry & \ref{sec:run-fd} \\
 \prog{anh\_ffcompare.py} & comparison of two force fields & \ref{sec:run-ffcompare} \\
+\prog{anh\_zeta.py} & rotational and Coriolis constants (\opt{coriolis}) \experimental{} & \ref{sec:run-zeta} \\
 \prog{anh\_symm.py} & point group, mode species, symmetry noise, principal axes & \ref{sec:run-symm} \\
 \prog{anh\_sample.py} & starting states for $T>0$, density of states & \ref{sec:run-sample} \\
 \prog{anh\_jobs.py} & many starting states split into jobs & \ref{sec:run-jobs} \\
@@ -982,6 +983,40 @@ not depend on the rotation. With \texttt{-{}-write DIR} the force field
 of DIR2 is written in the basis of DIR1, in the same file formats;
 \file{phi4file} and \file{dmu3file} only when no degenerate set is
 rotated, since they would need entries that are not in the files.
+
+\section{\prog{anh\_zeta.py}}\label{sec:run-zeta}
+
+\experimental{} This tool belongs to the development line of
+vibration\textendash rotation coupling and is not in a release yet.
+
+\paragraph{What.} It writes \opt{rotfile} and \opt{zetafile}, the input of
+\opt{coriolis}~$=1$ (Section~\ref{sec:files-in}): the equilibrium
+rotational constants along the principal axes of inertia and the Coriolis
+constants $\zeta^\alpha_{ij}$ of the normal modes, computed from the
+geometry, the masses and the normal modes of the harmonic calculation that
+also gave the force field. The modes are numbered by increasing harmonic
+wavenumber, as in the \file{freqsfile} of \prog{gaussian2ac.py} and of
+\prog{anh\_fd.py collect}.
+
+\paragraph{Command.}
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_zeta.py --fchk molecule.fchk [--outdir DIR] [--xcor]
+python3 CODEDIR/tools/anh_zeta.py --manifest FDDIR/manifest.json [--outdir DIR]
+\end{lstlisting}
+\texttt{-{}-fchk}: the formatted checkpoint file of the Gaussian
+\texttt{freq=anharm} job whose log goes to \prog{gaussian2ac.py} (its
+normal modes carry the signs of the force field). \texttt{-{}-manifest}:
+the \file{manifest.json} of \prog{anh\_fd.py prepare}, for a force field
+from \prog{anh\_fd.py collect}. \texttt{-{}-zetanoisethres} (default
+$10^{-8}$) drops smaller constants; \texttt{-{}-xcor} prints the Coriolis
+contribution to the anharmonic constants, which Gaussian prints as
+``Coriolis contributions to X Matrix''.
+
+\paragraph{Result.} \file{rotfile} and \file{zetafile}, and on the
+terminal the rotational constants and the number of constants written.
+Linear molecules are refused. Use the files only with the force field of the
+same calculation: the relative signs of the constants follow the signs of
+the normal modes.
 
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
 
