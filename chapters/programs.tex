@@ -736,18 +736,27 @@ the jobs, from their outputs, to compare with the estimate.
 \paragraph{Initial guess and stability.} Every displaced job must be on
 the electronic state of the reference \file{d000}, so by default
 \texttt{prepare} makes the displaced jobs start from the converged orbitals
-of \file{d000}, and \file{d000} check that its SCF solution is stable:
+of \file{d000}, and \file{d000} check that its SCF solution is stable.
+The check never takes a restricted template (closed shell: multiplicity 1
+and no \texttt{UHF}, \texttt{UKS}, \texttt{UB3LYP}, \texttt{ROHF}, \dots)
+to an unrestricted solution, which would be another method:
 \begin{itemize}
-\item Gaussian: \file{d000} first runs \texttt{stable=opt} (the route
+\item Gaussian: \file{d000} first runs \texttt{stable=(opt,rrhf)} for a
+  restricted template, which looks for a lower restricted solution only, or
+  \texttt{stable=opt} for an unrestricted one (the route
   without \texttt{freq}), then, after \texttt{-{}-Link1-{}-}, the template
   with \texttt{guess=read}; the other jobs get \texttt{\%oldchk=d000.chk}
   and \texttt{guess=read} (and \texttt{\%chk=\{NAME\}.chk}, if the template
   has none);
-\item ORCA: \file{d000} gets \texttt{\%scf STABPerform true end}, the other
-  jobs \texttt{! MORead} and \texttt{\%moinp "d000.gbw"};
+\item ORCA: \file{d000} gets \texttt{\%scf STABPerform true end} only if the
+  template is unrestricted: ORCA cannot keep the analysis among restricted
+  solutions, so \file{d000} of a restricted template has none; the other
+  jobs get \texttt{! MORead} and \texttt{\%moinp "d000.gbw"};
 \item NWChem: the other jobs get \texttt{vectors input d000.movecs} in the
   \texttt{dft} (or \texttt{scf}) block; NWChem has no stability analysis;
-\item PySCF: \file{d000} runs \texttt{mf.stability()} and saves its orbitals
+\item PySCF: \file{d000} runs \texttt{mf.stability()}, moves to a lower
+  restricted solution if there is one, only warns about an instability
+  towards unrestricted solutions, and saves its orbitals
   in \file{d000.chk}, which the other jobs project onto their geometry.
 \end{itemize}
 \file{d000} must therefore finish before the other jobs start: it is the
@@ -762,6 +771,16 @@ SCF starts (on water the displaced jobs need about 20--35\,\% fewer SCF
 cycles), not the force field, unless a job used to converge to another
 state. A template that already sets a guess is refused;
 \texttt{-{}-no-guess-from-ref} writes the template as it is.
+
+\texttt{prepare} prints which check \file{d000} does. If it cannot tell
+whether the template is restricted (for example, no multiplicity where it
+expects it), it adds \texttt{stable=opt} or \texttt{STABPerform} and prints
+a note. For an unrestricted (broken-symmetry) singlet, ask for it in the
+template, e.g.\ \texttt{UHF} or \texttt{UKS}. Up to version 2026.12.1
+Gaussian and ORCA had the unrestricted check for every template: where the
+restricted solution has an instability towards an unrestricted one (common
+with Hartree--Fock, e.g.\ phenol HF/6-31G(d)), \file{d000} moved to the
+unrestricted solution, and \texttt{collect} reported jobs on another state.
 
 \paragraph{Symmetry.} With \texttt{-{}-symmetry}, \texttt{prepare} finds
 the point group of the molecule from the reference geometry (each atom
