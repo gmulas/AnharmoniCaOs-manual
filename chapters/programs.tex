@@ -935,14 +935,24 @@ derivatives \texttt{collect} writes in two more files. \texttt{prepare}
 finds the bonds from the covalent radii (\texttt{-{}-bonds +I-J,-K-L}
 adds or removes some, with 1-based atom numbers) and builds $3N-6$
 internal coordinates, adapted to the point group with
-\texttt{-{}-symmetry}; it prints how many of each kind. The normal modes,
+\texttt{-{}-symmetry}; it prints how many of each kind. Within each kind
+(stretchings, bendings, out-of-plane motions, torsions) the redundant
+internal coordinates are reduced in one of two ways:
+\texttt{-{}-selection svd} (the default) keeps combinations of all of
+them; \texttt{-{}-selection local} keeps single ones, together with their
+symmetry-equivalent ones, as in \cite{Barone2026} (\texttt{prepare} then
+finds the point group also without \texttt{-{}-symmetry}). The two give
+the same wavenumbers and modes but different couplings; on phenol the
+default gave somewhat fewer resonances and smaller polyads with the same
+fundamentals. The normal modes,
 the wavenumbers and the first dipole derivatives are those of the
 rectilinear run, and so are the names of the jobs, but each job is at the
 geometry of the same displacement along the curvilinear coordinate
 (close to the rectilinear one for small steps). Every job must also
 return the Cartesian gradient, and \texttt{prepare} arranges it: the
 \file{.fchk} of a Gaussian frequency job has it; each ORCA job gets a
-second job with \texttt{EnGrad}, which writes \file{NAME.engrad}; each
+second job with \texttt{EnGrad}, which writes \file{NAME\_job2.engrad}
+(\texttt{collect} also reads \file{NAME.engrad}); each
 NWChem job gets a \texttt{task \textrm{\emph{theory}} gradient} before the
 frequency task and a short \texttt{python} block that writes
 \file{NAME.grad} (this needs an NWChem built with Python; otherwise
