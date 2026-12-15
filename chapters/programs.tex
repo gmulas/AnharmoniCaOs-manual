@@ -666,10 +666,11 @@ reference calculation (\emph{Time} below).
 python3 CODEDIR/tools/anh_fd.py prepare REF --code CODE --template TEMPLATE \
         [--step 0.05] [--dir DIR] [--symmetry [--symops auto|all|perm] \
         [--gridtol 0.1] [--gridref D000_RESULT] [--orient]] \
-        [--refout FILE | --ref-time SECONDS] [--jobs-at-once K]
+        [--refout FILE | --ref-time SECONDS] [--jobs-at-once K] \
+        [--coords rectilinear|curvilinear [--bonds +I-J,-K-L]]
   ... run the jobs ...
 python3 CODEDIR/tools/anh_fd.py collect [--dir DIR] [--outdir DIR] [--gridtol 0.1] \
-        [--harmonic-from-ref [--ref REF]]
+        [--harmonic-from-ref [--ref REF]] [--gnoisethres 0.001]
 \end{lstlisting}
 (\texttt{anh python3 TOOLS/anh\_fd.py ...} in the container). REF is the
 \file{.fchk}, \file{.hess} or \file{.fd\_ddipole} file, CODE is
@@ -920,6 +921,52 @@ comes from the pair of jobs at $\pm$step, a job on another state is
 named together with its partner. \texttt{-{}-ref REF} gives the reference
 when it is no longer at the path that \texttt{prepare} stored (another
 machine).
+
+\paragraph{Curvilinear normal coordinates.} \devonly{} \emph{Experimental, in
+development: not in a release yet; the options and files below may still
+change.} With \texttt{-{}-coords curvilinear} (default
+\texttt{rectilinear}) the force field is written in curvilinear normal
+coordinates, built from internal coordinates (bond lengths, angles,
+out-of-plane angles, dihedrals), for phase~1 with the option
+\opt{curvilinear}. In these coordinates a bending does not stretch the
+bonds, so the potential is much less coupled; part of the coupling moves
+into the kinetic energy, $\frac12\sum_{ij}p_i\,g_{ij}(q)\,p_j$, whose
+derivatives \texttt{collect} writes in two more files. \texttt{prepare}
+finds the bonds from the covalent radii (\texttt{-{}-bonds +I-J,-K-L}
+adds or removes some, with 1-based atom numbers) and builds $3N-6$
+internal coordinates, adapted to the point group with
+\texttt{-{}-symmetry}; it prints how many of each kind. The normal modes,
+the wavenumbers and the first dipole derivatives are those of the
+rectilinear run, and so are the names of the jobs, but each job is at the
+geometry of the same displacement along the curvilinear coordinate
+(close to the rectilinear one for small steps). Every job must also
+return the Cartesian gradient, and \texttt{prepare} arranges it: the
+\file{.fchk} of a Gaussian frequency job has it; each ORCA job gets a
+second job with \texttt{EnGrad}, which writes \file{NAME.engrad}; each
+NWChem job gets a \texttt{task \textrm{\emph{theory}} gradient} before the
+frequency task and a short \texttt{python} block that writes
+\file{NAME.grad} (this needs an NWChem built with Python; otherwise
+\texttt{collect} reads the table of the output, which has only six
+decimals, and warns); PySCF jobs write it in their result file.
+\texttt{collect} then writes the usual five files, now in the curvilinear
+normal coordinates, and
+\begin{description}
+\item[\file{g3file}] lines \texttt{i j k g}, $i\le j$: the first
+  derivatives $g_{ij,k}=\partial g_{ij}/\partial q_k$ at the reference
+  (cm$^{-1}$), computed analytically;
+\item[\file{g4file}] lines \texttt{i j k l g}, $i\le j$, $k\le l$: the
+  second derivatives $g_{ij,kl}=\partial^2 g_{ij}/\partial q_k\partial q_l$
+  (cm$^{-1}$, without the factor $\frac12$ of the Taylor series), for all
+  $k$ and $l$, from the geometry alone (no extra job);
+\end{description}
+with the modes numbered as in \file{freqsfile} and $g_{ij}(0)=\omega_i\delta_{ij}$.
+Entries at or below \texttt{-{}-gnoisethres} (default
+$10^{-3}$~cm$^{-1}$) are left out. \texttt{-{}-symmetry},
+\texttt{-{}-orient} and \texttt{-{}-harmonic-from-ref} work as above.
+On water (Hartree--Fock/6-31G*, NWChem) the stretch--bend constants
+$\Phi_{1122}$ and $\Phi_{1133}$ drop from $-308$ and $-365$~cm$^{-1}$ in
+rectilinear coordinates to $6$ and $-16$~cm$^{-1}$, and $\Phi_{112}$ from
+$324$ to $-76$~cm$^{-1}$.
 
 \section{\prog{anh\_ffcompare.py}}\label{sec:run-ffcompare}
 
