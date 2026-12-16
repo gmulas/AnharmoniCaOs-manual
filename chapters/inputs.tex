@@ -77,6 +77,19 @@ rescandthres = thres/20  # an expression
   the weight it is 1.
 \item[\opt{gradientfile}] Optional: the classical gradient at the reference
   geometry, lines \texttt{i g\_i} (written by \opt{shiftgeometry}).
+\item[\opt{rotfile}] \experimental{} Read only with \opt{coriolis}~$=1$:
+  one line \texttt{A B C}, the equilibrium rotational constants
+  (cm$^{-1}$) along the principal axes of inertia $a$, $b$, $c$
+  ($A\ge B\ge C$). Lines starting with \texttt{\#} are comments. Written
+  by \prog{anh\_zeta.py} (Section~\ref{sec:run-zeta}).
+\item[\opt{zetafile}] \experimental{} Read only with \opt{coriolis}~$=1$:
+  lines \texttt{alpha i j zeta}, the Coriolis constants
+  $\zeta^\alpha_{ij}$ of the normal modes $i\ne j$ (numbered as in
+  \file{freqsfile}) about the axis \texttt{alpha} $=1$, 2, 3 ($a$, $b$,
+  $c$, the order of \opt{rotfile}); $\zeta^\alpha_{ji}=-\zeta^\alpha_{ij}$
+  need not be given, missing entries are zero. The constants must belong to
+  the same normal modes, with the same signs, as the force field: write
+  them with \prog{anh\_zeta.py} from the same calculation.
 \item[\opt{bandlistfile}, \opt{resonanceoverrides}] Edited copies of
   \file{bandlist} and \file{resonancecandidates}
   (Chapter~\ref{ch:tut-review}).
@@ -137,6 +150,16 @@ number) and where it is mentioned or used.
 \optentry{shiftgeometry}{0}{1}{Move the reference geometry and the normal modes so that the linear terms of the normal-ordered Hamiltonian vanish exactly; frequencies, force constants and dipole derivatives are replaced by those of the new modes. The new quantities are written to \file{*.shifted} (Chapter~\ref{ch:outputs}). A run that reads the \file{*.shifted} files with \opt{shiftgeometry}~$=0$, \opt{gradientfile}~$=$~\texttt{"gradient.shifted"}, \opt{phi3threshold}~$=$~\opt{phi4threshold}~$=$~\opt{dmu2threshold}~$=$~\opt{fundthres}~$=0$ and \opt{bandlistfile} set to a copy of the \file{bandlist} of the shifted run reproduces the shifted run exactly (\opt{fundthres}~$=0$ keeps the small dipole derivatives that the shift gives to the symmetry-forbidden modes; the band list keeps the same fundamentals active). Changes results.}
 \optentry{dipole3balance}{1}{1}{Add to the fundamentals and hot bands the balancing part of the third-order transformed dipole, the two terms that contain only the first-order generator \notes{Sec.~cl:dipole3}. At second order the nonresonant terms lend intensity from the fundamentals to overtones and combinations; these terms take the same dipole strength away from the fundamentals, as the unitarity of the transformation requires. \file{dmu3file} is not needed. Used only with \opt{dipole3}~$=0$: in Tutorial~1 the total absorption goes from 446.06 to 481.69~km/mol and the CH stretches from 96.4 to 135.4~km/mol. \opt{dipole3}~$=0$ with this option at 1 is the default of 2026.11.3 and 2026.11.4. \opt{dipole3balance}~$=0$ without \opt{dipole3} turns off the default \opt{dipole3} too (the program says so in the log) and reproduces the results of 2026.11.2 and earlier; with \opt{dipole3}~$=1$ given explicitly it has no effect. Changes intensities.}
 \optentry{dipole3}{1}{1}{All the terms of the third-order transformed dipole for fundamentals and hot bands: the balancing part of \opt{dipole3balance} and the third-order anharmonicity proper, $-[S^2,\mu^1]$, with the third derivatives of the dipole of \file{dmu3file} if present (without it they are taken as zero, and the log says so). The default since 2026.11.5: against exact spectra of small molecules it improves the fundamentals, the intensity-weighted error of the lines and the total dipole strength. In Tutorial~1 (no \file{dmu3file}) the total absorption is 489.20~km/mol; 0 gives 481.69, the default of 2026.11.3 and 2026.11.4 (see \opt{dipole3balance}). The cost is negligible (phase~1 only). Changes intensities.}
+\end{description}
+
+\subsection*{Vibration\textendash rotation coupling}
+\experimental{} The options of this subsection belong to the development
+line of curvilinear coordinates and vibration\textendash rotation coupling;
+they are not in a release yet and may still change.
+\begin{description}
+\optentry{coriolis}{0}{1}{\experimental{} 1: add the $J=0$ Coriolis term of the Watson Hamiltonian, $\frac12\sum_{\alpha\beta}\mu_{\alpha\beta}\pi_\alpha\pi_\beta$ (vibrational angular momentum), to the second-order Hamiltonian \notes{Sec.~cl:cor}, with the rotational constants of \opt{rotfile} and the Coriolis constants of \opt{zetafile}. It adds $\sum_\alpha B_\alpha(\zeta^\alpha_{ij})^2(\omega_i/\omega_j+\omega_j/\omega_i)$ to the anharmonic constants $x_{ij}$ ($i\ne j$) of \file{dunhamparams}, as in standard VPT2, and contributes to the couplings of the 1:1, 2:2 and 1:3 resonances and to the third-order dipole. The log says what it read (\texttt{\# coriolis: J = 0 Coriolis term with A B C = \ldots}). With Gaussian~16's force field of H$_2$O and H$_2$CO the $x_{ij}$ then agree with Gaussian's to its printed digits (without it, $x_{13}$ of H$_2$O is off by 25~cm$^{-1}$); for pyrene the fundamentals move by less than 0.2~cm$^{-1}$. It cannot be combined with \opt{shiftgeometry}. Changes results.}
+\optentry{rotfile}{"rotfile"}{1}{\experimental{} With \opt{coriolis}~$=1$: the rotational constants (Section~\ref{sec:files-in}).}
+\optentry{zetafile}{"zetafile"}{1}{\experimental{} With \opt{coriolis}~$=1$: the Coriolis constants (Section~\ref{sec:files-in}).}
 \end{description}
 
 \subsection*{Bands}
