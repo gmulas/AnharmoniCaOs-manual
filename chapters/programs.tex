@@ -584,9 +584,28 @@ which then agrees within a few hundredths of cm$^{-1}$ on these constants
 with NWChem, gpu4pyscf and a finer product grid (\texttt{NThetaMax 0.4},
 which costs about four times the Lebedev grid); a coarser one
 (\texttt{NThetaMax 0.25}) makes the pair symmetric but still leaves
-$\Phi_{1111}$ too large by 0.2~cm$^{-1}$. Do not use \texttt{RotInvGrid}: the grid then changes
+$\Phi_{1111}$ too large by 0.2~cm$^{-1}$.
+
+\texttt{RotInvGrid} makes the grid rotate with the molecule. Use it only
+for asymmetric tops (naphthalene, pyrene, \ldots), never for symmetric or
+spherical tops (benzene, coronene, C$_{60}$): there the grid changes
 discontinuously between displaced geometries, which gave an error of
-20~cm$^{-1}$ in one semi-quartic constant of benzene.
+20~cm$^{-1}$ in one semi-quartic constant of benzene. The orientation of
+the grid is probably taken from the molecule, and it is ill-defined when
+two moments of inertia coincide; molecules with two nearly equal moments
+may be at risk too. On an asymmetric top it works and costs nothing: on
+H$_2$CO (B3LYP/6-31G, ORCA~7.0.0, the Lebedev grid of the template above
+with \texttt{HGridReduced false}), the
+force field computed in a randomly rotated frame agreed with the one in
+the standard orientation within 0.001~cm$^{-1}$ (0.06~cm$^{-1}$ without
+\texttt{RotInvGrid}), and \texttt{-{}-symmetry -{}-symops all} in that
+oblique frame gave the force field of the full set of jobs within
+0.001~cm$^{-1}$ (0.64~cm$^{-1}$ in $\Phi_{1111}$ without it), with the same
+grid size and time per job. Add the keyword to the \texttt{!} line of the
+template:
+\begin{lstlisting}
+! B3LYP 6-31G(d) NoRI NoCOSX ExtremeSCF Freq RotInvGrid
+\end{lstlisting}
 
 \paragraph{Analytic higher derivatives.} Codes that compute cubic and
 quartic constants analytically would avoid the finite differences of
@@ -817,7 +836,8 @@ size of the error depends on the system and the grid. \texttt{prepare
     bound is below \texttt{-{}-gridtol}, 0.1~cm$^{-1}$ by default;
   \item \texttt{all}: every operation, for calculations without a grid
     (Hartree--Fock without COSX or RI-K) or with a rotationally
-    invariant one (ORCA \texttt{RotInvGrid});
+    invariant one (ORCA \texttt{RotInvGrid}, asymmetric tops only: see
+    above);
   \item \texttt{perm}: the operations that permute the axes, enough for
     Lebedev grids.
   \end{itemize}
