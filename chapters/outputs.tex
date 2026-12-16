@@ -10,6 +10,22 @@
   the zero-point energy, $\omega_i$, $w_i$, the deperturbed fundamentals
   $\nu_i$, and all the $x_{ij}$. In the theory notes the sum runs over
   ordered pairs, so $x_{ij}=2\chi_{ij}$ for $i\ne j$ \notes{§6.6}.
+\item[\file{vibrotparams}] \experimental{} With \opt{vibrot}~$=1$: the
+  effective rotational constants to second order, in cm$^{-1}$, with the
+  axes $a$, $b$, $c$ numbered 1, 2, 3. One quantity per line: \texttt{Be},
+  the equilibrium constants; \texttt{dB0 t e}, the correction
+  $B_0-B_{\mathrm e}$ of the ground state; \texttt{alpha i}, the six
+  components ($aa$, $ab$, $ac$, $bb$, $bc$, $cc$) of $\alpha_i$, with
+  $B(\mathbf v)=B_{\mathrm e}-\sum_i\alpha_i(v_i+\frac12)$;
+  \texttt{beta k l}, the coefficients of $a_k^\dagger a_l$, which couple
+  states of one polyad that differ by the exchange of one quantum between
+  modes $k$ and $l$; \texttt{tau}, the quartic centrifugal constants
+  $\tau_{\gamma\delta\tau\eta}$, with
+  $\frac14\sum\tau J_\gamma J_\delta J_\tau J_\eta$; \texttt{coriolis t k
+  l}, the Coriolis resonances left out of the constants
+  (\opt{coriolisthres}), with $\xi$ and $\omega_l-\omega_k$. To compare
+  $\alpha$ with Gaussian's, use a small \opt{coriolisj}; Gaussian also
+  leaves out some pairs of near-degenerate modes of large molecules.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
