@@ -18,7 +18,7 @@
   components ($aa$, $ab$, $ac$, $bb$, $bc$, $cc$) of $\alpha_i$, with
   $B(\mathbf v)=B_{\mathrm e}-\sum_i\alpha_i(v_i+\frac12)$;
   \texttt{beta k l}, the coefficients of $a_k^\dagger a_l$, which couple
-  states of one polyad that differ by the exchange of one quantum between
+  states that differ by the exchange of one quantum between
   modes $k$ and $l$; \texttt{tau}, the quartic centrifugal constants
   $\tau_{\gamma\delta\tau\eta}$, with
   $\frac14\sum\tau J_\gamma J_\delta J_\tau J_\eta$; \texttt{coriolis t k
@@ -161,6 +161,38 @@
   it also uses the targets below each starting state, which the growth of
   the polyads truncates less. \prog{anh\_assemble.py} uses it by default
   when every run has it.
+\item[\file{hist\_rot1a\_*}, \file{hist\_rot1b\_*}, \file{hist\_rot1c\_*}]
+  \experimental{} With \opt{rotconsthist}: for each of the histograms
+  \file{hist\_abs\_0} \ldots\ \file{hist\_anh\_ems\_2} (the rest of the name is the same, e.g.\
+  \file{hist\_rot1a\_anh\_abs\_0}), the sum over the transitions of the
+  bin of the squared dipole times $\Delta B_\tau$, with the same weights;
+  $\Delta B_\tau$ is the constant of the upper state minus that of the
+  lower one (cm$^{-1}$), in absorption and in emission, and $\tau=a$, $b$, $c$. Divided by
+  the histogram without \texttt{rot1}, bin by bin, they give the mean
+  $\Delta B_\tau$ of the bin. Same layout; the values can be negative, and
+  a bin not listed is zero. The product is computed from the operators,
+  $\langle u|\mathcal B_\tau\mu-\mu\mathcal B_\tau|l\rangle$ times the
+  amplitude $\langle u|\mu|l\rangle$ \notes{Sec.~cl:vr:hist}: the mean shift
+  of a group of unresolved bands is then right, but two \emph{resolved}
+  states mixed by a resonance get the constants of the bright one; for
+  these use \file{rotstates}. Not for degenerate vibrations of
+  symmetric tops. The Coriolis resonances listed in \file{vibrotparams} are not
+  included.
+\item[\file{hist\_rot2\_*}] \experimental{} With \opt{rotconsthist2}: the
+  same for the square of $s=\sum_\tau\Delta B_\tau/3B_\tau$, with
+  $B_\tau$ the constants of the ground state: the spread of the constants
+  in the bin.
+\item[\file{rotstates}] \experimental{} With \opt{rotstates}: for each
+  starting state a line \texttt{start} (repetitions, harmonic energy,
+  quanta), then for each of its eigenstates a line \texttt{level}
+  (polyad, state, energy, weight) followed by the lines \texttt{trans} of
+  its transitions (polyad, state, wavenumber, squared dipole components,
+  energy of the final state). The lines \texttt{level} and \texttt{trans}
+  end with the six components $aa$, $ab$, $ac$, $bb$, $bc$, $cc$ of the
+  constants of the eigenstate and the three principal values. They are
+  expectation values in one eigenstate: the coupling of
+  \texttt{beta} between nearly degenerate states of different polyads,
+  which grows as $J^2$, is not in them.
 \item[\file{proclog\_n*}] Logs of each process, with the truncation
   estimates when \opt{residualcheck} is on. What else they contain is set by
   \opt{verbosity} (Table~\ref{tab:verbosity}). Whatever \opt{verbosity}, for
