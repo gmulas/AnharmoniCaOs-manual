@@ -729,7 +729,9 @@ python3 CODEDIR/tools/anh_fd.py prepare REF --code CODE --template TEMPLATE \
 python3 CODEDIR/tools/anh_fd.py collect [--dir DIR] [--outdir DIR] [--gridtol 0.1] \
         [--harmonic-from-ref [--ref REF] [--reftol 0.01]] [--gnoisethres 0.001]
 \end{lstlisting}
-(\texttt{anh python3 TOOLS/anh\_fd.py ...} in the container). REF is the
+(\texttt{anh python3 TOOLS/anh\_fd.py ...} in the container). The options
+\texttt{-{}-coords} and \texttt{-{}-bonds} are experimental and not in a
+release yet (paragraph ``Curvilinear normal coordinates'' below). REF is the
 \file{.fchk}, \file{.hess} or \file{.fd\_ddipole} file, CODE is
 \texttt{gaussian}, \texttt{orca}, \texttt{nwchem} or \texttt{pyscf}, and \texttt{-{}-step} is the displacement in the
 dimensionless normal coordinates $q$. \texttt{prepare} computes the
@@ -754,7 +756,7 @@ index (\texttt{j=\$(sed -n \$\{SLURM\_ARRAY\_TASK\_ID\}p jobs.txt)}).
 (NWChem; its \file{.hess} is not ORCA's) of every job; it stops if a result is missing or belongs to
 another geometry.
 
-\paragraph{Time.} \devonly{} \texttt{prepare} ends by estimating how
+\paragraph{Time.} \texttt{prepare} ends by estimating how
 long the jobs will take, from the time of the frequency calculation of
 the reference, which it reads from the output of that calculation:
 \begin{itemize}
@@ -1004,9 +1006,8 @@ those used by \texttt{prepare} by more than \texttt{-{}-reftol} (default
 0.01~cm$^{-1}$). A reference computed again, for example with another
 finite-difference step, needs a new \texttt{prepare}.
 
-\paragraph{Curvilinear normal coordinates.} \devonly{} \emph{Experimental, in
-development: not in a release yet; the options and files below may still
-change.} With \texttt{-{}-coords curvilinear} (default
+\paragraph{Curvilinear normal coordinates.} \experimental{} The options
+and files below may still change. With \texttt{-{}-coords curvilinear} (default
 \texttt{rectilinear}) the force field is written in curvilinear normal
 coordinates, built from internal coordinates (bond lengths, angles,
 out-of-plane angles, dihedrals), for phase~1 with the option

@@ -185,7 +185,7 @@ which is set by the PETSc option \texttt{--with-64-bit-indices}.
   stops if one of them uses the other size, and names it.
   \flag{--disable-int-check} turns the error into a warning. BLACS is not
   checked: make sure it was built for the same integer size.
-\item \emph{ELPA.} \devonly{} An installed ELPA does not say which integer
+\item \emph{ELPA.} An installed ELPA does not say which integer
   size it was built for (a 64-bit build is configured with
   \texttt{--enable-64bit-integer-math-support}), and one linked by its own
   \prog{configure} to the libraries of the other size makes phase 2b crash
