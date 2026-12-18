@@ -727,7 +727,7 @@ python3 CODEDIR/tools/anh_fd.py prepare REF --code CODE --template TEMPLATE \
         [--coords rectilinear|curvilinear [--bonds +I-J,-K-L]]
   ... run the jobs ...
 python3 CODEDIR/tools/anh_fd.py collect [--dir DIR] [--outdir DIR] [--gridtol 0.1] \
-        [--harmonic-from-ref [--ref REF]] [--gnoisethres 0.001]
+        [--harmonic-from-ref [--ref REF] [--reftol 0.01]] [--gnoisethres 0.001]
 \end{lstlisting}
 (\texttt{anh python3 TOOLS/anh\_fd.py ...} in the container). REF is the
 \file{.fchk}, \file{.hess} or \file{.fd\_ddipole} file, CODE is
@@ -997,7 +997,12 @@ its Hessian at the reference and its dipole derivatives); since $F_k$
 comes from the pair of jobs at $\pm$step, a job on another state is
 named together with its partner. \texttt{-{}-ref REF} gives the reference
 when it is no longer at the path that \texttt{prepare} stored (another
-machine).
+machine). It must be the same Hessian: the jobs were displaced along its
+modes, and \texttt{collect} does not compute them again. \texttt{collect}
+stops if the wavenumbers of REF along the modes of the jobs differ from
+those used by \texttt{prepare} by more than \texttt{-{}-reftol} (default
+0.01~cm$^{-1}$). A reference computed again, for example with another
+finite-difference step, needs a new \texttt{prepare}.
 
 \paragraph{Curvilinear normal coordinates.} \devonly{} \emph{Experimental, in
 development: not in a release yet; the options and files below may still
