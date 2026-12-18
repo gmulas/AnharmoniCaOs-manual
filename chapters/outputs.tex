@@ -167,9 +167,12 @@
   \file{hist\_rot1a\_anh\_abs\_0}), the sum over the transitions of the
   bin of the squared dipole times $\Delta B_\tau$, with the same weights;
   $\Delta B_\tau$ is the constant of the upper state minus that of the
-  lower one (cm$^{-1}$), in absorption and in emission, and $\tau=a$, $b$, $c$. Divided by
-  the histogram without \texttt{rot1}, bin by bin, they give the mean
-  $\Delta B_\tau$ of the bin. Same layout; the values can be negative, and
+  lower one (cm$^{-1}$), in absorption and in emission, and $\tau=a$, $b$, $c$. Summed
+  over the bins within \opt{rotwindow} and divided by the histogram
+  without \texttt{rot1} summed in the same way, they give the mean
+  $\Delta B_\tau$ at that resolution (the ratio of a single narrower bin
+  has no meaning); \prog{anh\_assemble.py -{}-rotcontour} uses them so
+  (Section~\ref{sec:run-assemble}). Same layout; the values can be negative, and
   a bin not listed is zero. For an isolated line $\Delta B_\tau$ is the
   difference of the constants of the two eigenstates, the same as in
   \file{rotstates}. Final states closer than \opt{rotwindow} are treated

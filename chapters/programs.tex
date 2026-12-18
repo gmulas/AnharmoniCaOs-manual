@@ -1721,6 +1721,51 @@ from the rotational constants that \prog{anh\_symm.py} reports: an a-,
 b- or c-type band of an asymmetric top at the temperature of the
 experiment, exported as a profile against the offset from the band origin.
 
+\paragraph{Rotational contours from the constants.} \experimental{} With
+\texttt{-{}-rotcontour rigid}, \texttt{mean} or \texttt{moments} (and
+\texttt{-{}-axes} with the labels $a$, $b$, $c$) the contours are computed by
+the tool itself, the lines of an a-, b- or c-type band of a rigid asymmetric
+top, and the result is written in \file{thermal\_T<T>\_rotcontour.dat}
+(and \file{microcanonical\_E<E>\_rotcontour.dat}), with the columns of the
+\file{\_components} file.
+\begin{itemize}
+\item \textbf{Constants:} those of the ground state, $B_0=B_\mathrm{e}+\Delta
+  B_0$, from the \file{vibrotparams} of phase~1 with \opt{vibrot}~$=1$
+  (that of the first run, linked into every job by \prog{anh\_jobs.py},
+  or \texttt{-{}-vibrotparams FILE}).
+\item \textbf{Temperature:} \texttt{-{}-Trot} (K), the rotational
+  temperature; by default each temperature of \texttt{-{}-T}. It is needed
+  with \texttt{-{}-E} and with $T=0$.
+\item \textbf{rigid:} the same contour for every band, the reference.
+\item \textbf{mean:} the lines of the contour of each wavenumber bin move
+  by $\sum_\tau\Delta B_\tau\langle J_\tau^2\rangle$ of their upper
+  level, with $\Delta B_\tau$ the ratio of \file{hist\_rot1a/b/c} to the
+  intensity histogram, both summed over the bins within \opt{rotwindow} of
+  the runs (Section~\ref{sec:out-2b}). Phase~2b needs
+  \opt{rotconsthist}~$=1$; all the runs must have the same
+  \opt{rotwindow}.
+\item \textbf{moments:} two contours with half the intensity each, at
+  $\Delta B_\tau\pm\sigma B_\tau$, with $\sigma$ the spread of
+  \file{hist\_rot2} (\opt{rotconsthist2}~$=1$).
+\item \textbf{Resolution:} \opt{rotwindow}, or the wavenumber bin if
+  larger. The ratio of a single bin narrower than \opt{rotwindow} has no
+  meaning, since phase~2b books the coupling of nearby final states in the
+  bin of each; compare the spectra at this resolution or coarser. There
+  the contours are accurate to about 1\,\% of their maximum, and the first
+  moment of each band is exact.
+\item \textbf{Emission} uses the same lines with the Boltzmann factor of
+  the upper level. The intensity is kept, apart from what moves below
+  0~cm$^{-1}$ or past the end of the grid. Left out: the factor $\nu$
+  across a contour, nuclear spin weights, centrifugal distortion.
+\item \textbf{Cost:} for the light version of Tutorial~3
+  (Section~\ref{sec:thermal-light}) with bins of 0.1~cm$^{-1}$, at 100, 200
+  and 300~K, 24~s with \texttt{rigid}, 3.5~minutes with \texttt{mean} and
+  5.5 with \texttt{moments} on 3 cores (numpy uses as many threads as
+  \texttt{OMP\_NUM\_THREADS} allows).
+\end{itemize}
+The header of the file gives the constants, $T_\mathrm{rot}$, and for
+each band type the largest $|\Delta B_\tau/B_\tau|$ that was used.
+
 \paragraph{Spectra at a given internal energy.} An isolated molecule, such
 as an interstellar PAH after the absorption of a UV photon, has a fixed
 internal energy, not a temperature: its emission is that of the
