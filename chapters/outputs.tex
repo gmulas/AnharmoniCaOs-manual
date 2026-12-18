@@ -170,12 +170,16 @@
   lower one (cm$^{-1}$), in absorption and in emission, and $\tau=a$, $b$, $c$. Divided by
   the histogram without \texttt{rot1}, bin by bin, they give the mean
   $\Delta B_\tau$ of the bin. Same layout; the values can be negative, and
-  a bin not listed is zero. The product is computed from the operators,
-  $\langle u|\mathcal B_\tau\mu-\mu\mathcal B_\tau|l\rangle$ times the
-  amplitude $\langle u|\mu|l\rangle$ \notes{Sec.~cl:vr:hist}: the mean shift
-  of a group of unresolved bands is then right, but two \emph{resolved}
-  states mixed by a resonance get the constants of the bright one; for
-  these use \file{rotstates}. Not for degenerate vibrations of
+  a bin not listed is zero. For an isolated line $\Delta B_\tau$ is the
+  difference of the constants of the two eigenstates, the same as in
+  \file{rotstates}. Final states closer than \opt{rotwindow} are treated
+  as one group: their coupling by the constants is added, so that a group
+  of mixed states moves with the constants of its bright state
+  \notes{Sec.~cl:vr:hist}. Between states farther apart the coupling does
+  not shift the lines (it only moves a little intensity from one to the
+  other, growing as $J^2$) and is left out. A dark polyad that no band
+  reaches from the starting level is not visited, so its contribution to
+  \file{hist\_rot2\_*} is missing. Not for degenerate vibrations of
   symmetric tops. The Coriolis resonances listed in \file{vibrotparams} are not
   included.
 \item[\file{hist\_rot2\_*}] \experimental{} With \opt{rotconsthist2}: the
@@ -190,9 +194,9 @@
   energy of the final state). The lines \texttt{level} and \texttt{trans}
   end with the six components $aa$, $ab$, $ac$, $bb$, $bc$, $cc$ of the
   constants of the eigenstate and the three principal values. They are
-  expectation values in one eigenstate: the coupling of
-  \texttt{beta} between nearly degenerate states of different polyads,
-  which grows as $J^2$, is not in them.
+  expectation values in one eigenstate: the coupling of \texttt{beta}
+  between nearly degenerate eigenstates, which grows as $J^2$ and which the
+  histograms take into account within \opt{rotwindow}, is not in them.
 \item[\file{proclog\_n*}] Logs of each process, with the truncation
   estimates when \opt{residualcheck} is on. What else they contain is set by
   \opt{verbosity} (Table~\ref{tab:verbosity}). Whatever \opt{verbosity}, for
