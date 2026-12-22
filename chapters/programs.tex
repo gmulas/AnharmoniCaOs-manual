@@ -1743,7 +1743,11 @@ top, and the result is written in \file{thermal\_T<T>\_rotcontour.dat}
   intensity histogram, both summed over the bins within \opt{rotwindow} of
   the runs (Section~\ref{sec:out-2b}). Phase~2b needs
   \opt{rotconsthist}~$=1$; all the runs must have the same
-  \opt{rotwindow}.
+  \opt{rotwindow}. Bins with $|\Delta B_\tau/B_\tau|>0.1$ on some axis
+  (with \opt{spectral}~$=1$, the weak bins between two lines that exchange
+  intensity) and the weakest bins, which together carry $10^{-4}$ of the
+  intensity, are taken to first order around the rigid contour instead;
+  area and first moment stay exact.
 \item \textbf{moments:} two contours with half the intensity each, at
   $\Delta B_\tau\pm\sigma B_\tau$, with $\sigma$ the spread of
   \file{hist\_rot2} (\opt{rotconsthist2}~$=1$).
@@ -1764,7 +1768,10 @@ top, and the result is written in \file{thermal\_T<T>\_rotcontour.dat}
   \texttt{OMP\_NUM\_THREADS} allows).
 \end{itemize}
 The header of the file gives the constants, $T_\mathrm{rot}$, and for
-each band type the largest $|\Delta B_\tau/B_\tau|$ that was used.
+each band type the largest $|\Delta B_\tau/B_\tau|$ that was used and the
+bins taken to first order. With spectral runs (\opt{spectral}~$=1$)
+\texttt{mean} took 20~minutes at 100 and 300~K on 2 cores for the same
+example.
 
 \paragraph{Spectra at a given internal energy.} An isolated molecule, such
 as an interstellar PAH after the absorption of a UV photon, has a fixed
