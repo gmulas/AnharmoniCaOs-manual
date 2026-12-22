@@ -1771,7 +1771,11 @@ The header of the file gives the constants, $T_\mathrm{rot}$, and for
 each band type the largest $|\Delta B_\tau/B_\tau|$ that was used and the
 bins taken to first order. With spectral runs (\opt{spectral}~$=1$)
 \texttt{mean} took 20~minutes at 100 and 300~K on 2 cores for the same
-example.
+example: there most of the time goes into the contours of the many groups
+of $\Delta B$, which \texttt{-{}-procs N} computes in $N$ processes (set
+\texttt{OMP\_NUM\_THREADS=1}); the result differs from $N=1$ only by
+rounding. At 300~K it took 550~s with \texttt{-{}-procs 3} instead of 824~s
+with 3 threads: the gain is limited by the memory bandwidth.
 
 \paragraph{Spectra at a given internal energy.} An isolated molecule, such
 as an interstellar PAH after the absorption of a UV photon, has a fixed
