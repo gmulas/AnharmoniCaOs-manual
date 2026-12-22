@@ -34,6 +34,20 @@
   largest component of the level in the basis (the free-rotor quantum
   number $m$ and the quanta of the modes of \opt{rotormodes}) with its
   weight, and the mean quanta of those modes.
+\item[\file{rotorparams}] \experimental{} With \opt{rotor}~$=1$: the
+  terms of the effective Hamiltonian that act on the internal rotor, in
+  cm$^{-1}$, for phases~2a and 2b (not read yet). Lines \texttt{eps r e}
+  repeat the zero-order levels; lines \texttt{basis} give the lattice of
+  the resonances in the extended space of the modes outside
+  \opt{rotormodes} (listed in the line \texttt{othermodes}) and of the
+  rotor levels; lines \texttt{h1 c d r s re im} give the resonant first-order
+  coefficients of $a_c^\dagger|r\rangle\langle s|$ ($d=0$) or
+  $a_d|r\rangle\langle s|$ ($c=0$), and lines
+  \texttt{h2 c1 c2 d1 d2 r s re im} the second-order coefficients of
+  $a_{c_1}^\dagger a_{c_2}^\dagger a_{d_1}a_{d_2}|r\rangle\langle s|$ (0: no
+  operator), with the modes numbered as in \file{freqsfile} and the levels
+  as in \file{rotorlevels}. The products of the cubic force field with the
+  linear couplings of the rotor are not included yet.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
