@@ -180,7 +180,15 @@
   of mixed states moves with the constants of its bright state
   \notes{Sec.~cl:vr:hist}. Between states farther apart the coupling does
   not shift the lines (it only moves a little intensity from one to the
-  other, growing as $J^2$) and is left out. A dark polyad that no band
+  other, growing as $J^2$) and is left out. With \opt{spectral}~$=1$ there are no eigenstates: the
+  coupling is kept between all the final states of a polyad and left out
+  between polyads, and the constants have the resolution of the Chebyshev
+  kernel (twice its width with \opt{rotconsthist}~$=1$). Where a polyad mixes bright states tens of
+  cm$^{-1}$ apart, such as the Fermi polyads of the C--H stretches, this
+  coupling is counted at both ends and the shift can be wrong: on
+  benzonitrile at 300~K the spectral path gives the C--H band at 3000--3150
+  cm$^{-1}$ a shift of $+0.04$~cm$^{-1}$ against $-0.13$ with eigenvectors,
+  while the other bands agree within about 0.02~cm$^{-1}$. A dark polyad that no band
   reaches from the starting level is not visited, so its contribution to
   \file{hist\_rot2\_*} is missing. Not for degenerate vibrations of
   symmetric tops. The Coriolis resonances listed in \file{vibrotparams} are not
