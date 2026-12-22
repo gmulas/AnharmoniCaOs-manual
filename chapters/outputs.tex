@@ -37,7 +37,9 @@
 \item[\file{rotorparams}] \experimental{} With \opt{rotor}~$=1$: the
   terms of the effective Hamiltonian that act on the internal rotor, in
   cm$^{-1}$, for phases~2a and 2b (not read yet). Lines \texttt{eps r e}
-  repeat the zero-order levels; lines \texttt{basis} give the lattice of
+  repeat the zero-order levels; lines \texttt{vibres} list the
+  vibrational resonances of phase~1 among the modes outside
+  \opt{rotormodes}; lines \texttt{basis} give the lattice of
   the resonances in the extended space of the modes outside
   \opt{rotormodes} (listed in the line \texttt{othermodes}) and of the
   rotor levels; lines \texttt{h1 c d r s re im} give the resonant first-order
@@ -46,8 +48,10 @@
   \texttt{h2 c1 c2 d1 d2 r s re im} the second-order coefficients of
   $a_{c_1}^\dagger a_{c_2}^\dagger a_{d_1}a_{d_2}|r\rangle\langle s|$ (0: no
   operator), with the modes numbered as in \file{freqsfile} and the levels
-  as in \file{rotorlevels}. The products of the cubic force field with the
-  linear couplings of the rotor are not included yet.
+  as in \file{rotorlevels}. The second-order terms include the products
+  of the cubic force field with the linear couplings of the rotor; phase~1
+  warns when a cubic term it treats as nonresonant falls in the lattice of
+  the rotor resonances.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
