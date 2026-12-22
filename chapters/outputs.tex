@@ -26,6 +26,14 @@
   (\opt{coriolisthres}), with $\xi$ and $\omega_l-\omega_k$. To compare
   $\alpha$ with Gaussian's, use a small \opt{coriolisj}; Gaussian also
   leaves out some pairs of near-degenerate modes of large molecules.
+\item[\file{rotorlevels}] \experimental{} With \opt{rotor}~$=1$: the
+  zero-order levels of the internal rotor (with the modes of
+  \opt{rotormodes}) up to \opt{rotormax}. The header gives the basis and
+  the absolute lowest level; each line gives the index $r$, the energy
+  $\varepsilon_r-\varepsilon_0$ (cm$^{-1}$), $\langle p_\theta^2\rangle$, the
+  largest component of the level in the basis (the free-rotor quantum
+  number $m$ and the quanta of the modes of \opt{rotormodes}) with its
+  weight, and the mean quanta of those modes.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
