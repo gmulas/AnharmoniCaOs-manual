@@ -136,7 +136,8 @@ rescandthres = thres/20  # an expression
   (the dipole and its derivatives, read for later use); \texttt{rotor} is
   1 (one rotor); the indices are the modes $m$, $n$ (numbered as in
   \file{freqsfile}) and, for \texttt{mu0} and \texttt{mum}, first the
-  Cartesian component 1--3; $n\ge0$ is the harmonic and \texttt{re},
+  component 1--3 (along the principal axes $a$, $b$, $c$ when written by
+  \prog{anh\_irotor.py}, Section~\ref{sec:run-irotor}); $n\ge0$ is the harmonic and \texttt{re},
   \texttt{im} the coefficient $f_n$ (cm$^{-1}$, a.u.\ for the dipole),
   with $f_{-n}=\bar f_n$ (the functions are real; for $n=0$ \texttt{im}
   must be 0). Missing coefficients are zero. Lines starting with
@@ -222,15 +223,17 @@ they are not in a release yet and may still change.
 
 \subsection*{Internal rotor}
 \experimental{} Development line of internal rotors (issue~297): in this
-version phase~1 only reads the rotor and writes its zero-order levels;
-the rotor does not enter the effective Hamiltonian, phase~2a or 2b yet,
-and every other file is the same as without it.
+version phase~1 reads the rotor, writes its zero-order levels and the
+terms of the effective Hamiltonian that act on it; phases~2a and 2b do
+not use them yet, and every other file is the same as without the rotor.
 \begin{description}
-\optentry{rotor}{0}{1}{\experimental{} 1: read \opt{rotorfile} and write the zero-order levels of the internal rotor in \file{rotorlevels} (Chapter~\ref{ch:outputs}) \notes{Sec.~cl:rot:zero}. Nothing else changes. It cannot be combined with \opt{shiftgeometry}.}
+\optentry{rotor}{0}{1}{\experimental{} 1: read \opt{rotorfile}, write the zero-order levels of the internal rotor in \file{rotorlevels} and the terms of the effective Hamiltonian that act on it in \file{rotorparams} (Chapter~\ref{ch:outputs}) \notes{Secs.~cl:rot:zero, cl:rot:second}. Nothing else changes. It cannot be combined with \opt{shiftgeometry}.}
 \optentry{rotorfile}{"rotorfile"}{1}{\experimental{} With \opt{rotor}~$=1$: the Fourier coefficients of the rotor (Section~\ref{sec:files-in}).}
 \optentry{rotorbasis}{30}{1}{\experimental{} The rotor basis $e^{im\theta}$, $|m|\le\opt{rotorbasis}$. 30 is ample for a methyl ($Bm^2\approx5000$~cm$^{-1}$); check that the levels of interest do not change with it.}
 \optentry{rotormax}{1000.}{1}{\experimental{} The highest zero-order level kept, in cm$^{-1}$ above the lowest one; it must cover the energies of interest.}
 \optentry{rotormodes}{""}{1}{\experimental{} The modes (numbers of \file{freqsfile}, at most four, increasing, e.g.\ \texttt{"1 3"}) treated exactly together with the rotor in the zero order \notes{Sec.~cl:rot:softzero}: soft modes strongly coupled to the torsion, as the 82~cm$^{-1}$ mode of 9\textendash methylanthracene. Their couplings to the rotor and their own cubic and quartic constants are included. Default: none.}
+\optentry{rotorblock}{0.8 times the lowest mode}{1}{\experimental{} The zero-order levels less than \opt{rotorblock} (cm$^{-1}$) above the lowest one form one block, always resonant among themselves \notes{Sec.~cl:rot:poly}. Keep it below the lowest mode coupled to the rotor, so that no transition inside the block is resonant with a vibration. A negative value gives the default.}
+\optentry{rotordegen}{0.5}{1}{\experimental{} Adjacent zero-order levels closer than \opt{rotordegen} (cm$^{-1}$), as the $\pm m$ pairs and the tunnelling pairs, are always resonant.}
 \optentry{rotorzmax}{2000.}{1}{\experimental{} With \opt{rotormodes}: the oscillator states of those modes in the basis have harmonic energy $\sum_z\omega_zn_z\le\opt{rotorzmax}$ (cm$^{-1}$). The basis has $(2\,\opt{rotorbasis}+1)$ times as many functions as there are such states and is diagonalised densely: with two soft modes choose \opt{rotorbasis} and \opt{rotorzmax} so that it stays at a few thousand, and check convergence.}
 \end{description}
 
