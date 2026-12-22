@@ -1173,12 +1173,15 @@ angles \notes{Secs.~cl:rot:H, cl:rot:scan, cl:rot:grid}. The top (a methyl
 or an OH group) is found automatically, or given with
 \texttt{-{}-bond B C} (the atom of the frame, then the first atom of the
 top, numbered from 1). The angle $\theta$ is the mean of the dihedrals
-about the bond. The other internal coordinates are kept fixed along the
-grid (the rigid path).
+about the bond. The other modes are displacements from a path through
+the calculations: on the rigid path the other internal coordinates are
+the same at every angle, on a displaced path they follow the relaxation
+of the molecule.
 
 \paragraph{Commands.}
 \begin{lstlisting}
 python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
+                                    [--newton DIR]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
 \end{lstlisting}
@@ -1226,11 +1229,19 @@ zero\textendash point energy along the path better.
   Newton step.
 \end{itemize}
 Above 0.2 the rigid path is not accurate enough
-\notes{Sec.~cl:rot:scan}, and this version cannot use another path. On
+\notes{Sec.~cl:rot:scan}. Then run \texttt{grid} again with the first
+calculation as \texttt{REF} and \texttt{-{}-newton DIR}, where
+\texttt{DIR} holds the results of the first \texttt{collect}. It writes
+the geometries moved by one Newton step at each angle
+(\texttt{-{}-newton-scale} for a fraction of it). Compute them and run
+\texttt{collect} on the new calculations. It recognises the displaced
+path and reports how smooth it is. The path does not need to be fully
+relaxed: the remaining gradient is included. On
 2\textendash methylnaphthalene (5 jobs, B97\textendash1/TZ2P) it takes
 10~s and chooses \texttt{frame}. The zero\textendash point error is
 0.01 against 3.0~cm$^{-1}$ with \texttt{top}, and the largest relaxation
-is 0.17. The cubic and quartic constants of the other modes are not
+is 0.17. One Newton step would move the path by up to 0.04, to within
+0.01 of the geometries of a relaxed scan. The cubic and quartic constants of the other modes are not
 computed by this tool.
 
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
