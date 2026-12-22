@@ -1161,6 +1161,78 @@ Linear molecules are refused. Use the files only with the force field of the
 same calculation: the relative signs of the constants follow the signs of
 the normal modes.
 
+\section{\prog{anh\_irotor.py}}\label{sec:run-irotor}
+
+\experimental{} This tool belongs to the development line of internal
+rotors and is not in a release yet.
+
+\paragraph{What.} It writes \opt{rotorfile}, the input of
+\opt{rotor}~$=1$ (Section~\ref{sec:files-in}), and the \file{freqsfile}
+of the other modes, from frequency calculations on a grid of torsion
+angles \notes{Secs.~cl:rot:H, cl:rot:scan, cl:rot:grid}. The top (a methyl
+or an OH group) is found automatically, or given with
+\texttt{-{}-bond B C} (the atom of the frame, then the first atom of the
+top, numbered from 1). The angle $\theta$ is the mean of the dihedrals
+about the bond. The other internal coordinates are kept fixed along the
+grid (the rigid path).
+
+\paragraph{Commands.}
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
+python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
+                                    [--rotor-frame top|frame|auto]
+\end{lstlisting}
+\texttt{grid} first makes the reference geometry \texttt{REF} (an
+\texttt{.xyz} file in \AA{}ngstr\"om, or a result file read by
+\prog{anh\_fd.py}) symmetric under the permutation of the three atoms
+of a methyl and under a mirror plane through the bond, when there is
+one. It then turns the top to each angle, by default every
+15$^\circ$ over the part of the circle that symmetry does not give
+(0--60$^\circ$ for a methyl on a planar frame: 5 calculations).
+It writes one \texttt{.xyz} file per angle and, with
+\texttt{-{}-template}, one job file in which \texttt{@GEOMETRY@} (and
+\texttt{@NAME@}) are replaced. Run a frequency calculation (energy, gradient,
+Hessian, dipole derivatives) at each geometry, with tight SCF
+convergence and the same large integration grid for all: a barrier of a
+few cm$^{-1}$ needs energies consistent within 0.1~cm$^{-1}$.
+
+\texttt{collect} reads the formatted checkpoint files of those jobs, the
+one at $\theta=0$ first. It completes the circle by symmetry and writes
+in \texttt{DIR}:
+\begin{itemize}
+\item \file{rotorfile}, the Fourier series of every term;
+\item \file{freqsfile}, with the wavenumbers of the other modes and the
+  average of their dipole derivatives;
+\item \file{irotor.npz}, with the values on the grid and the Cartesian
+  displacements of the modes.
+\end{itemize}
+The dipole components are along the principal axes $a$, $b$, $c$ of the
+first job. \texttt{-{}-rotor-frame} chooses the coordinates of the atoms
+of the top: \texttt{top} turns them with it, \texttt{frame} keeps them
+fixed to the rest of the molecule, and \texttt{auto} (the default)
+keeps the one in which the quadratic terms reproduce the harmonic
+zero\textendash point energy along the path better.
+
+\paragraph{Result.} Besides the files, the terminal shows:
+\begin{itemize}
+\item the agreement of equivalent points and of the energy derivative
+  with the gradient along $\theta$ (numerical noise);
+\item the lowest rotor levels;
+\item for both frames, the error of the zero\textendash point energy and
+  the largest change of the frequencies along the path;
+\item the largest coefficient of each of the last harmonics
+  (convergence of the grid);
+\item the largest relaxation of the other modes predicted by one
+  Newton step.
+\end{itemize}
+Above 0.2 the rigid path is not accurate enough
+\notes{Sec.~cl:rot:scan}, and this version cannot use another path. On
+2\textendash methylnaphthalene (5 jobs, B97\textendash1/TZ2P) it takes
+10~s and chooses \texttt{frame}. The zero\textendash point error is
+0.01 against 3.0~cm$^{-1}$ with \texttt{top}, and the largest relaxation
+is 0.17. The cubic and quartic constants of the other modes are not
+computed by this tool.
+
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
 
 Finds the point group of the molecule and the symmetry species of every
