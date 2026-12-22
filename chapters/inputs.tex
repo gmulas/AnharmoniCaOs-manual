@@ -136,7 +136,8 @@ rescandthres = thres/20  # an expression
   (the dipole and its derivatives, read for later use); \texttt{rotor} is
   1 (one rotor); the indices are the modes $m$, $n$ (numbered as in
   \file{freqsfile}) and, for \texttt{mu0} and \texttt{mum}, first the
-  Cartesian component 1--3; $n\ge0$ is the harmonic and \texttt{re},
+  component 1--3 (along the principal axes $a$, $b$, $c$ when written by
+  \prog{anh\_irotor.py}, Section~\ref{sec:run-irotor}); $n\ge0$ is the harmonic and \texttt{re},
   \texttt{im} the coefficient $f_n$ (cm$^{-1}$, a.u.\ for the dipole),
   with $f_{-n}=\bar f_n$ (the functions are real; for $n=0$ \texttt{im}
   must be 0). Missing coefficients are zero. Lines starting with
