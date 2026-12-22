@@ -179,8 +179,9 @@
   as one group: their coupling by the constants is added, so that a group
   of mixed states moves with the constants of its bright state
   \notes{Sec.~cl:vr:hist}. Between states farther apart the coupling does
-  not shift the lines (it only moves a little intensity from one to the
-  other, growing as $J^2$) and is left out. With \opt{spectral}~$=1$ there are no eigenstates: the
+  not shift the lines (it only moves intensity from one to the
+  other, growing as $J^2$) and is left out, unless \opt{rotflux}~$=1$: then
+  it is spread between the two lines, as with \opt{spectral}~$=1$. With \opt{spectral}~$=1$ there are no eigenstates: the
   coupling between all the final states of a polyad is kept, at any distance,
   as the first-order flux of the spectrum: between two states far apart it
   is the intensity they exchange as $J$ grows, a low pedestal between them,
@@ -191,7 +192,7 @@
   stretches, that exchange moves the band: on benzonitrile at 300~K the
   spectral path gives the C--H region at 3000--3150~cm$^{-1}$ a shift of
   $+0.04$~cm$^{-1}$, the paths with eigenvectors $-0.13$ with \opt{rotwindow}~$=1$,
-  which leaves the exchange out, and $+0.06$ with \opt{rotwindow}~$=200$;
+  which leaves the exchange out, and $+0.05$ with \opt{rotflux}~$=1$;
   the other bands agree within about 0.02~cm$^{-1}$. A dark polyad that no band
   reaches from the starting level is not visited, so its contribution to
   \file{hist\_rot2\_*} is missing. Not for degenerate vibrations of
