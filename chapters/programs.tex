@@ -727,7 +727,8 @@ python3 CODEDIR/tools/anh_fd.py prepare REF --code CODE --template TEMPLATE \
         [--coords rectilinear|curvilinear [--bonds +I-J,-K-L]]
   ... run the jobs ...
 python3 CODEDIR/tools/anh_fd.py collect [--dir DIR] [--outdir DIR] [--gridtol 0.1] \
-        [--harmonic-from-ref [--ref REF] [--reftol 0.01]] [--gnoisethres 0.001]
+        [--harmonic-from-ref [--ref REF] [--reftol 0.01]] [--gnoisethres 0.001] \
+        [--rectilinear]
 \end{lstlisting}
 (\texttt{anh python3 TOOLS/anh\_fd.py ...} in the container). The options
 \texttt{-{}-coords} and \texttt{-{}-bonds} are experimental and not in a
@@ -1060,6 +1061,22 @@ On water (Hartree--Fock/6-31G*, NWChem) the stretch--bend constants
 $\Phi_{1122}$ and $\Phi_{1133}$ drop from $-308$ and $-365$~cm$^{-1}$ in
 rectilinear coordinates to $6$ and $-16$~cm$^{-1}$, and $\Phi_{112}$ from
 $324$ to $-76$~cm$^{-1}$.
+
+To compare the two kinds of coordinates on the same footing, \texttt{collect
+-{}-rectilinear} writes, from the same curvilinear jobs, the force field in
+the rectilinear normal coordinates of the same modes, for phase~1 with
+\opt{curvilinear}~$=0$: the two fields then come from the same
+calculations and differ only in the coordinates. No gradient is needed and
+no \file{g3file} or \file{g4file} is written. A curvilinear job lies off
+the rectilinear axis of its mode by an amount of second order in the step,
+which would enter the semi-quartic constants as the cubic constants times
+that offset; \texttt{collect} corrects for it and prints the largest
+offset and the largest change of a semi-quartic constant. On phenol
+(B3LYP-D3(BJ)/N07D, Gaussian) the correction changes $\Phi_{2222}$ of the
+OH torsion from $9117$ to $13800$~cm$^{-1}$; the result agrees within
+0.1\,\% with the field of the rectilinear jobs ($13785$~cm$^{-1}$), the
+frequency file is identical. \texttt{-{}-symmetry} and
+\texttt{-{}-harmonic-from-ref} work as above.
 
 \section{\prog{anh\_ffcompare.py}}\label{sec:run-ffcompare}
 
