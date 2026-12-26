@@ -514,7 +514,11 @@ then a JSON file with the settings, for example
 \begin{lstlisting}
 {"xc": "b3lyp5", "basis": "6-31g", "grid": [150, 974]}
 \end{lstlisting}
-(the defaults are listed by \texttt{python3 anh\_fd\_pyscf.py}; note that
+(the defaults are listed by \texttt{python3 anh\_fd\_pyscf.py}; an open
+shell is given with \texttt{"spin"}, the number of unpaired electrons,
+and \texttt{"charge"}, and is computed with UKS, together with
+\texttt{"cphf\_grid": "scf"}: with gpu4pyscf's default grid for the
+coupled-perturbed equations the UKS Hessian of H$_2$O$^+$ is off by $6\times10^{-5}$~a.u.; note that
 PySCF's \texttt{b3lyp} uses the VWN functional of Gaussian, and
 \texttt{b3lyp5} that of ORCA). An empirical dispersion correction is
 given with \texttt{"disp"}, as PySCF names it: \texttt{"d3bj:b3lyp"} is
@@ -667,7 +671,7 @@ as measured with the settings of this section.}\label{tab:fd-codes}
   \raggedright benzene B3LYP/6-31G, grid (150,\,974): 62--91~s, mean 71~s (one A40);
   pyrene B97-1/TZ2P (474 basis functions): 30~min (one A40) &
   \raggedright GPU 1.9--2.7~GB (benzene), 4.5~GB (pyrene) &
-  \raggedright closed shell only; needs the grid response (GPU only) \tabularnewline
+  \raggedright needs the grid response (GPU only) \tabularnewline
 \raggedright ORCA 7.0, \texttt{RIJK def2/JK} &
   \raggedright CPU; free for academic use &
   \raggedright benzene B3LYP/6-31G: 3.3--5.1~min (4 cores of the node);
