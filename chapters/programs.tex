@@ -533,7 +533,15 @@ the integration grid (\texttt{grid\_response}, the default, available in
 gpu4pyscf only): without it the sum rule of the dipole derivatives is
 broken and the semi-quartic constants carry errors of tenths of
 cm$^{-1}$, so \texttt{prepare} refuses \texttt{"grid\_response": false}
-unless \texttt{-{}-allow-no-grid-response} is given. The reference
+unless \texttt{-{}-allow-no-grid-response} is given. gpu4pyscf solves
+the coupled-perturbed equations of the Hessians and of the dipole
+derivatives on a grid of its own, (50,\,194) and pruned; with
+\texttt{"cphf\_grid": "scf"} they are solved on the grid of the SCF, and
+with \texttt{"cphf\_grid": [75, 302]} on that grid, unpruned. On
+naphthalene B3LYP/TZ2P \texttt{"scf"} changes the harmonic frequencies by
+at most 0.013~cm$^{-1}$ and the semi-quartic constants by at most
+0.09~cm$^{-1}$, and makes each job three times slower: for closed shells
+the default is enough. The reference
 calculation is computed with the same settings, at a geometry optimised
 with them, by
 \begin{lstlisting}
