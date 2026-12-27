@@ -1888,6 +1888,21 @@ of $\Delta B$, which \texttt{-{}-procs N} computes in $N$ processes (set
 \texttt{OMP\_NUM\_THREADS=1}); the result differs from $N=1$ only by
 rounding. At 300~K it took 550~s with \texttt{-{}-procs 3} instead of 824~s
 with 3 threads: the gain is limited by the memory bandwidth.
+Most of those groups hold a few weak bins. \texttt{-{}-rotgroups A}
+(default 0, off) lets a bin of intensity $v$ share groups $2^l$ times
+wider, $l = \lfloor A \log_4(v_\mathrm{max}/v) \rfloor$, with
+$v_\mathrm{max}$ the strongest bin of the band type. Each bin keeps its own
+$\Delta B$ to first order around its group, so the intensity and the first
+moment of each band stay exact. The error of a bin is then at most
+$(v_\mathrm{max}/v)^{A-1}$ times that of the strongest one: with $A = 1$
+the same, with $A < 1$ smaller. For the same example at 300~K on one
+process, \texttt{mean} took 210~s with \texttt{-{}-rotgroups 0.5} and
+76~s with \texttt{-{}-rotgroups 1}, instead of 1636~s. At 1~cm$^{-1}$
+resolution the contours stayed within 0.3\,\% (0.5) and 1.1\,\% (1)
+of their maximum from those without the option, and the centroids of the
+bands within 0.002 and 0.004~cm$^{-1}$. \texttt{moments} with
+\texttt{-{}-procs 3} took 174~s instead of 695~s with
+\texttt{-{}-rotgroups 0.5}, again within 0.3\,\%.
 
 \paragraph{Spectra at a given internal energy.} An isolated molecule, such
 as an interstellar PAH after the absorption of a UV photon, has a fixed
