@@ -1883,26 +1883,27 @@ The header of the file gives the constants, $T_\mathrm{rot}$, and for
 each band type the largest $|\Delta B_\tau/B_\tau|$ that was used and the
 bins taken to first order. With spectral runs (\opt{spectral}~$=1$)
 \texttt{mean} took 20~minutes at 100 and 300~K on 2 cores for the same
-example: there most of the time goes into the contours of the many groups
+example with \texttt{-{}-rotgroups 0} (see below): there most of the time goes into the contours of the many groups
 of $\Delta B$, which \texttt{-{}-procs N} computes in $N$ processes (set
 \texttt{OMP\_NUM\_THREADS=1}); the result differs from $N=1$ only by
 rounding. At 300~K it took 550~s with \texttt{-{}-procs 3} instead of 824~s
 with 3 threads: the gain is limited by the memory bandwidth.
 Most of those groups hold a few weak bins. \texttt{-{}-rotgroups A}
-(default 0, off) lets a bin of intensity $v$ share groups $2^l$ times
+(default 0.5; 0 turns it off) lets a bin of intensity $v$ share groups $2^l$ times
 wider, $l = \lfloor A \log_4(v_\mathrm{max}/v) \rfloor$, with
 $v_\mathrm{max}$ the strongest bin of the band type. Each bin keeps its own
 $\Delta B$ to first order around its group, so the intensity and the first
 moment of each band stay exact. The error of a bin is then at most
 $(v_\mathrm{max}/v)^{A-1}$ times that of the strongest one: with $A = 1$
 the same, with $A < 1$ smaller. For the same example at 300~K on one
-process, \texttt{mean} took 210~s with \texttt{-{}-rotgroups 0.5} and
-76~s with \texttt{-{}-rotgroups 1}, instead of 1636~s. At 1~cm$^{-1}$
+process, \texttt{mean} took 210~s with the default 0.5 and
+76~s with \texttt{-{}-rotgroups 1}, instead of 1636~s with 0. At 1~cm$^{-1}$
 resolution the contours stayed within 0.3\,\% (0.5) and 1.1\,\% (1)
-of their maximum from those without the option, and the centroids of the
+of their maximum from those with 0, and the centroids of the
 bands within 0.002 and 0.004~cm$^{-1}$. \texttt{moments} with
-\texttt{-{}-procs 3} took 174~s instead of 695~s with
-\texttt{-{}-rotgroups 0.5}, again within 0.3\,\%.
+\texttt{-{}-procs 3} took 174~s with 0.5 instead of 695~s with 0,
+again within 0.3\,\%. Earlier versions, without the option, gave the
+contours of \texttt{-{}-rotgroups 0}.
 
 \paragraph{Spectra at a given internal energy.} An isolated molecule, such
 as an interstellar PAH after the absorption of a UV photon, has a fixed
