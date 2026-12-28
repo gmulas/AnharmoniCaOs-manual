@@ -39,10 +39,11 @@
   cm$^{-1}$, for phases~2a and 2b (not read yet). Lines \texttt{eps r e}
   repeat the zero-order levels; lines \texttt{vibres} list the
   vibrational resonances of phase~1 among the modes outside
-  \opt{rotormodes}; lines \texttt{basis} give the lattice of
-  the resonances in the extended space of the modes outside
+  \opt{rotormodes}; lines \texttt{set} give the resonant vectors (one
+  of each pair $\pm v$) in the extended space of the modes outside
   \opt{rotormodes} (listed in the line \texttt{othermodes}) and of the
-  rotor levels; lines \texttt{h1 c d r s re im} give the resonant first-order
+  rotor levels, or, with \opt{rotorlattice}~$=1$, lines \texttt{basis}
+  the lattice they span; lines \texttt{h1 c d r s re im} give the resonant first-order
   coefficients of $a_c^\dagger|r\rangle\langle s|$ ($d=0$) or
   $a_d|r\rangle\langle s|$ ($c=0$), and lines
   \texttt{h2 c1 c2 d1 d2 r s re im} the second-order coefficients of
@@ -50,8 +51,10 @@
   operator), with the modes numbered as in \file{freqsfile} and the levels
   as in \file{rotorlevels}. The second-order terms include the products
   of the cubic force field with the linear couplings of the rotor; phase~1
-  warns when a cubic term it treats as nonresonant falls in the lattice of
-  the rotor resonances.
+  warns when a cubic term it treats as nonresonant is resonant for the
+  rule of the rotor. The log line \texttt{rotor:} gives the number of
+  resonant vectors found in each step, those of the second-order terms
+  included.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
