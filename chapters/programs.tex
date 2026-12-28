@@ -1232,7 +1232,11 @@ few cm$^{-1}$ needs energies consistent within 0.1~cm$^{-1}$.
 one at $\theta=0$ first. It completes the circle by symmetry and writes
 in \texttt{DIR}:
 \begin{itemize}
-\item \file{rotorfile}, the Fourier series of every term;
+\item \file{rotorfile}, the Fourier series of every term, with the
+  harmonics up to \texttt{-{}-nmax} (default 12) or half the number of
+  angles on the circle, whichever is smaller: the series pass through every
+  point of the grid (with an even number of angles the last harmonic is
+  known only as a cosine);
 \item \file{freqsfile}, with the wavenumbers of the other modes and the
   average of their dipole derivatives;
 \item \file{irotor.npz}, with the values on the grid and the Cartesian
