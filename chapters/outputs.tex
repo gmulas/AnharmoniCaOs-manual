@@ -74,9 +74,18 @@
   (km/mol), and \texttt{both} if the band is in \file{dumpedparams}
   (effective dipole at least \opt{bandthres}) or \texttt{off}; pairs
   closer than \opt{rotordegen}, or with an effective dipole below
-  \opt{bandthres}/100, are not listed. Then, for each mode with
-  \texttt{mum} lines in \opt{rotorfile}, its dipole derivative with each
-  level occupied, which its fundamental takes in phases~2a and 2b.
+  \opt{bandthres}/100, are not listed. Then, for each mode $m$ outside
+  \opt{rotormodes}, the first-order dipole that creates a quantum of $m$
+  while the level goes from $s$ to $r$ \notes{Eq.~cl:rot-mu1C}: one line
+  per pair $r$, $s$ with the mode, its number in \file{freqsfile}, $r$,
+  $s$, the three components of the coefficient $C_{rs}$ (a.u.), those of
+  $\langle r|\partial\mu/\partial q_m|s\rangle$ alone (without the
+  contribution of the rotor dipole), the harmonic wavenumber
+  $\omega_m+\varepsilon_r-\varepsilon_s$, and \texttt{fundamental} for
+  $r=s$ (the fundamental of $m$ with level $r$ occupied, dipole derivative
+  $\sqrt2\,C_{rr}$), \texttt{both} for a band of \file{dumpedparams}
+  ($|2C_{rs}|$ at least \opt{bandthres}) or \texttt{off}; pairs $r\neq s$
+  with both dipoles below \opt{bandthres}/100 are not listed.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
