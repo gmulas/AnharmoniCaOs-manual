@@ -1221,6 +1221,7 @@ python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
                                     [--newton DIR]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
+python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
 \end{lstlisting}
 \texttt{grid} first makes the reference geometry \texttt{REF} (an
 \texttt{.xyz} file in \AA{}ngstr\"om, or a result file read by
@@ -1282,8 +1283,44 @@ relaxed: the remaining gradient is included. On
 10~s and chooses \texttt{frame}. The zero\textendash point error is
 0.01 against 3.0~cm$^{-1}$ with \texttt{top}, and the largest relaxation
 is 0.17. One Newton step would move the path by up to 0.04, to within
-0.01 of the geometries of a relaxed scan. The cubic and quartic constants of the other modes are not
-computed by this tool.
+0.01 of the geometries of a relaxed scan.
+
+\paragraph{Anharmonic constants.} \texttt{field} writes the cubic and
+quartic constants of the other modes (\file{phi3file},
+\file{phi4file}), their second and third dipole derivatives
+(\file{dmu2file}, \file{dmu3file}) and the kinetic terms of
+\opt{curvilinear}~$=1$ (\file{g3file}, \file{g4file}) in the
+coordinates of \texttt{collect} \notes{Sec.~cl:rot:field}. They are
+taken at $\theta=0$ and do not depend on $\theta$; the terms with a
+torsion index are left out, since they are already in \file{rotorfile}.
+\texttt{JOBSDIR} is the directory of an \prog{anh\_fd.py} run
+(Section~\ref{sec:run-fd}) at the reference geometry of \texttt{grid},
+with \texttt{-{}-coords curvilinear} or rectilinear, with or without
+\texttt{-{}-symmetry}; every job must return its gradient, as
+\texttt{-{}-coords curvilinear} requires. An existing anharmonic run
+can be reused: no new calculation is needed. \texttt{DIR} is the
+directory of \texttt{collect}; the files go there unless
+\texttt{-{}-out} is given, so that \texttt{DIR} holds the whole input of
+phase~1 (\opt{rotor}~$=1$, \opt{curvilinear}~$=1$). The thresholds are
+those of \prog{anh\_fd.py} (\texttt{-{}-phinoisethres},
+\texttt{-{}-dmunoisethres}, \texttt{-{}-gnoisethres}).
+
+The cubic constants and the second dipole derivatives come out exactly
+(to the order of the step of the jobs), whatever the mixing between the
+modes of the run and those of the rotor. The quartic constants are
+measured only along the modes of the run, as in \prog{anh\_fd.py}: the
+terminal lists the modes of the rotor that are mixed with them (largest
+share below \texttt{-{}-mixed}, default 0.99), whose semi\textendash
+diagonal quartic constants are less accurate. The constants are moved
+from the reference of the jobs (a minimum) to the path at $\theta=0$, and
+the Hessian and gradient moved there are compared with the grid at
+$\theta=0$: with the same method for both, the differences are small
+(0.04~cm$^{-1}$ and $2\times10^{-4}$~cm$^{-1}$ on the model of the
+tests), and a large difference shows that the two do not match. For a
+methyl the constants are averaged over the three equivalent minima
+(nothing changes with \texttt{-{}-rotor-frame frame};
+\texttt{-{}-no-average} keeps the minimum of the jobs). The file
+\file{field.npz} holds the derivatives before and after these steps.
 
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
 
