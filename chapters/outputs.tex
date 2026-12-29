@@ -65,6 +65,18 @@
   \file{rotorlevels}, and its frequency (for a level
   $\varepsilon_r-\varepsilon_0$ plus its second-order energy). The
   columns of the starting states of phases~2a and 2b follow this order.
+\item[\file{leveldipoles}] \experimental{} With \opt{rotor}~$=1$ and
+  \opt{rotorlevelmodes}~$=1$: the dipole between the rotor levels and the
+  bands made of it. One line per pair of levels $r<s$: $r$, $s$, their
+  modes in \file{dumpedparams}, the three components of the dipole
+  $\langle r|\mu|s\rangle$ (a.u.), the wavenumber
+  $\varepsilon_s-\varepsilon_r$ and the intensity from level $r$
+  (km/mol), and \texttt{both} if the band is in \file{dumpedparams}
+  (effective dipole at least \opt{bandthres}) or \texttt{off}; pairs
+  closer than \opt{rotordegen}, or with an effective dipole below
+  \opt{bandthres}/100, are not listed. Then, for each mode with
+  \texttt{mum} lines in \opt{rotorfile}, its dipole derivative with each
+  level occupied, which its fundamental takes in phases~2a and 2b.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
