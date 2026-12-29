@@ -58,6 +58,13 @@
   rule of the rotor. The log line \texttt{rotor:} gives the number of
   resonant vectors found in each step, those of the second-order terms
   included.
+\item[\file{levelmodes}] \experimental{} With \opt{rotor}~$=1$ and
+  \opt{rotorlevelmodes}~$=1$: the modes of \file{dumpedparams}, one per
+  line: its number, \texttt{mode} with the number of the mode in
+  \file{freqsfile} or \texttt{level} with the level $r$ of
+  \file{rotorlevels}, and its frequency (for a level
+  $\varepsilon_r-\varepsilon_0$ plus its second-order energy). The
+  columns of the starting states of phases~2a and 2b follow this order.
 \item[\file{bandlist}] All bands with their dipole derivative, harmonic
   wavenumber, intensity estimate and direction (\texttt{both}, \texttt{up},
   \texttt{down}, \texttt{off}).
@@ -78,7 +85,8 @@
   \file{shiftgeometry.out}, the displacement $d$ and the matrix $B$ of
   $q=d+Bq'$ (line $i$: old mode $i$, $d_i$, $B_{i1}\ldots B_{iN}$).
 \item[\file{dumpedparams}] Binary, read by phases 2a and 2b. It must come
-  from the same version of phase 1.
+  from the same version of phase 1. With \opt{rotorlevelmodes}~$=1$ its
+  modes are those of \file{levelmodes}.
 \end{description}
 \section{Phase 2a}\label{sec:out-2a}
 \begin{description}
