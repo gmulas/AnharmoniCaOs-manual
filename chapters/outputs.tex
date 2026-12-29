@@ -32,8 +32,10 @@
   the absolute lowest level; each line gives the index $r$, the energy
   $\varepsilon_r-\varepsilon_0$ (cm$^{-1}$), $\langle p_\theta^2\rangle$, the
   largest component of the level in the basis (the free-rotor quantum
-  number $m$ and the quanta of the modes of \opt{rotormodes}) with its
-  weight, and the mean quanta of those modes.
+  number $|m|$, with the weights of $\pm m$ summed, and the quanta of the
+  modes of \opt{rotormodes}) with its weight, and the mean quanta of those
+  modes. The levels are real functions of $\theta$ (combinations of
+  $\cos m\theta$ and $\sin m\theta$) \notes{Sec.~cl:rot:real}.
 \item[\file{rotorparams}] \experimental{} With \opt{rotor}~$=1$: the
   terms of the effective Hamiltonian that act on the internal rotor, in
   cm$^{-1}$, for phases~2a and 2b (not read yet). Lines \texttt{eps r e}
@@ -49,7 +51,8 @@
   \texttt{h2 c1 c2 d1 d2 r s re im} the second-order coefficients of
   $a_{c_1}^\dagger a_{c_2}^\dagger a_{d_1}a_{d_2}|r\rangle\langle s|$ (0: no
   operator), with the modes numbered as in \file{freqsfile} and the levels
-  as in \file{rotorlevels}. The second-order terms include the products
+  as in \file{rotorlevels}. Since the levels are real, every coefficient
+  is real: the column \texttt{im} is zero up to rounding. The second-order terms include the products
   of the cubic force field with the linear couplings of the rotor; phase~1
   warns when a cubic term it treats as nonresonant is resonant for the
   rule of the rotor. The log line \texttt{rotor:} gives the number of
