@@ -86,7 +86,8 @@
   $q=d+Bq'$ (line $i$: old mode $i$, $d_i$, $B_{i1}\ldots B_{iN}$).
 \item[\file{dumpedparams}] Binary, read by phases 2a and 2b. It must come
   from the same version of phase 1. With \opt{rotorlevelmodes}~$=1$ its
-  modes are those of \file{levelmodes}.
+  modes are those of \file{levelmodes}, and it ends with the list of the
+  modes that are rotor levels, which phases~2a and 2b read.
 \end{description}
 \section{Phase 2a}\label{sec:out-2a}
 \begin{description}
