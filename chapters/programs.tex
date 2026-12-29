@@ -1067,7 +1067,15 @@ normal coordinates, and
 \end{description}
 with the modes numbered as in \file{freqsfile} and $g_{ij}(0)=\omega_i\delta_{ij}$.
 Entries at or below \texttt{-{}-gnoisethres} (default
-$10^{-3}$~cm$^{-1}$) are left out. \texttt{-{}-symmetry},
+$10^{-3}$~cm$^{-1}$) are left out. For \opt{vibrot}~$=1$ it also writes
+\file{rotfile}, \file{grotfile} and \file{gvrfile} (Section~\ref{sec:files-in}):
+the rotational constants and the derivatives of the rotational and of the
+vibration\textendash rotation blocks of the inverse rovibrational metric in
+the Eckart frame, again from the geometry alone. Their first derivatives
+equal those of the rectilinear modes, which \prog{anh\_zeta.py} writes; the
+second derivatives of the rotational metric do not, so the \file{grotfile}
+of \prog{anh\_zeta.py} must not be used with curvilinear coordinates (on
+H$_2$O it changes $\alpha$ by 0.24~cm$^{-1}$). \texttt{-{}-symmetry},
 \texttt{-{}-orient} and \texttt{-{}-harmonic-from-ref} work as above.
 On water (Hartree--Fock/6-31G*, NWChem) the stretch--bend constants
 $\Phi_{1122}$ and $\Phi_{1133}$ drop from $-308$ and $-365$~cm$^{-1}$ in
