@@ -84,8 +84,18 @@
   the residual classical gradient $g'_i$ (lines \texttt{i g'\_i}); and
   \file{shiftgeometry.out}, the displacement $d$ and the matrix $B$ of
   $q=d+Bq'$ (line $i$: old mode $i$, $d_i$, $B_{i1}\ldots B_{iN}$).
-\item[\file{dumpedparams}] Binary, read by phases 2a and 2b. It must come
-  from the same version of phase 1. With \opt{rotorlevelmodes}~$=1$ its
+\item[\file{dumpedparams}] Binary, read by phases 2a and 2b. It begins
+  with a header: the version of phase~1 and
+  every option of \file{inp} that phase~1 read, with its value. Phases~2a
+  and 2b refuse a file written by a newer version or in a format they do
+  not read, and compare the options with those of \file{inp} now:
+  \opt{vibrot} must be the same; an option that only phase~1 reads (the
+  thresholds, the input files, \ldots) with another value gives a
+  warning, because the results are those of \file{dumpedparams}, not of
+  the new value (run phase~1 again for it); the options that phases~2a and
+  2b read too may change. A file written by an earlier version (up to 2026.12.2) has no header: it
+  is read as before, with a warning that it cannot be checked. The log of
+  each phase gives how many options differ. With \opt{rotorlevelmodes}~$=1$ its
   modes are those of \file{levelmodes}, and it ends with the list of the
   modes that are rotor levels, which phases~2a and 2b read.
 \end{description}
