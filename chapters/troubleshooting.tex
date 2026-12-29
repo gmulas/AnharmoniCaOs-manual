@@ -24,6 +24,22 @@
   Choose the bands in \file{bandlist}.
 \item[\texttt{error reading updown for band}] \file{dumpedparams} was
   written by the phase 1 of an older version. Rerun phase 1.
+\item[\texttt{dumpedparams was written by phase 1 of AnharmoniCaOs \ldots{} newer than this program}]
+  (or \texttt{in format \ldots, which reads format \ldots}) Phases~2a/2b
+  are older than the phase~1 that wrote the file, or the format changed:
+  use the programs of the same version for all the phases, or run phase~1
+  again.
+\item[\texttt{option vibrot is \ldots{} in inp, but dumpedparams was written by phase 1 with \ldots}]
+  The option was changed after phase~1; set it back, or run phase~1
+  again.
+\item[\texttt{options of phase 1 changed in inp after dumpedparams was written}]
+  A warning: the options listed (with the value in \file{inp} and in
+  \file{dumpedparams}) are used only by phase~1, so the run goes on with
+  the values of \file{dumpedparams}. Run phase~1 again if the new values
+  were meant.
+\item[\texttt{dumpedparams has no header}] A warning: the file comes from
+  phase~1 of a version before 2026.12.2, so its version and options
+  cannot be checked. It is read as before.
 \item[\texttt{STARTING STATE(S) OUTSIDE THE Ehist* GRID}] Phase~2a or~2b
   found starting states whose harmonic energy is outside
   \opt{Ehistmin}..\opt{Ehistmax}, and stopped before any heavy work. The
