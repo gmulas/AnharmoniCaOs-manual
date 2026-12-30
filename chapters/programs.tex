@@ -1759,9 +1759,29 @@ columns, \texttt{exact\_wcount} and \texttt{lngw}, the numbers of states
 weighted by it, which \prog{anh\_assemble.py -{}-lng} uses instead of the
 plain ones. \prog{anh\_jobs.py} and \prog{anh\_assemble.py} take the
 columns of the quantafiles from the \file{levelmodes} of the base
-directory when its \file{inp} has \opt{rotorlevelmodes}~$=1$. The option
-does not work yet with \texttt{-{}-energy dunham}, \texttt{-{}-require},
-\texttt{-{}-species}, \texttt{-{}-stratify} or \texttt{-{}-hstrata}.
+directory when its \file{inp} has \opt{rotorlevelmodes}~$=1$. With the
+other options:
+\begin{itemize}
+\item \texttt{-{}-energy dunham} takes the deperturbed Dunham energies of
+  the modes and levels from \file{leveldunham}, which phase~1 writes next to
+  \file{levelmodes} (the default of \texttt{-{}-dunhamparams}), referred to
+  the ground state with level 0 occupied: the diagonal energy that
+  phases~2a and 2b use for these modes;
+\item \texttt{-{}-require} numbers the columns of \file{levelmodes}: a
+  state qualifies with a quantum in one of the vibrational modes given or
+  with one of the levels given occupied;
+\item the species file of \texttt{-{}-species} has one line per column
+  of \file{levelmodes}, the levels included: the characters of a level
+  are those of its torsional wavefunction (and of the quanta of
+  \opt{rotormodes} it contains) under the operations of the file, e.g.\
+  $\cos m\theta$ even and $\sin m\theta$ odd under a mirror plane
+  through the axis of the rotor. \texttt{-{}-stratify} then works as
+  without levels;
+\item \texttt{-{}-hstrata} computes the harmonic emission rate $h$ of a
+  state from its vibrational modes (their dipole derivatives in
+  \file{freqsfile}); the levels add nothing to it, since $h$ only chooses
+  the strata.
+\end{itemize}
 
 \section{\prog{anh\_jobs.py}}\label{sec:run-jobs}
 
