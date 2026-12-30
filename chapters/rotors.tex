@@ -1,0 +1,398 @@
+\chapter{Internal rotors}\label{ch:rotors}
+
+\experimental{} Everything in this chapter belongs to the development line
+of internal rotors (issue~297) and is not in a release yet: options, files
+and results may still change.
+
+A methyl group on a PAH, or the OH group of a hydroxy-PAH, can turn about
+its bond. That motion has a large amplitude and is periodic, so a Taylor
+expansion in one normal coordinate describes it badly or not at all. With
+\opt{rotor}~$=1$ AnharmoniCaOs takes the torsion angle $\theta$ out of the
+normal coordinates, solves the torsion exactly, and treats its coupling to
+the other modes with the same second-order Van Vleck transformation as the
+rest of the molecule. This chapter explains what the method does
+(Section~\ref{sec:rot-what}), the whole procedure from the quantum-chemical
+calculations to the spectrum (Section~\ref{sec:rot-steps}), how to read the
+results (Section~\ref{sec:rot-read}) and what the method leaves out
+(Section~\ref{sec:rot-limits}). The options and files are described in
+Chapters~\ref{ch:programs}, \ref{ch:inputs} and~\ref{ch:outputs}; the
+derivations are in the theory notes \notes{Sec.~cl:rot}.
+
+\section{What the method does}\label{sec:rot-what}
+
+\paragraph{When a torsion needs a rotor.} A torsion treated as an ordinary
+normal mode is fine when its barrier is high compared with the energies of
+interest, so that the molecule stays near the bottom of one well. A rough
+estimate of the barrier comes from the harmonic wavenumber $\omega_\theta$ of
+the torsion and the rotational constant $B$ of the top:
+$V_n\approx\omega_\theta^2/(n^2B)$, with $n$ the number of equivalent wells
+\notes{Sec.~cl:rot:detect}. A methyl group has $n=3$ and a barrier from a few
+to a few hundred cm$^{-1}$, so it needs a rotor at any temperature. An OH has
+$n=1$ or 2 and a barrier of the order of 1000~cm$^{-1}$, so it needs a rotor
+when states near or above the barrier matter: hot molecules, overtones and
+combinations of the torsion. AnharmoniCaOs handles one rotor per molecule.
+The top must be a methyl or OH group on a bond outside a ring; an NH$_2$
+group is refused, because its torsion couples to the inversion.
+
+\paragraph{The angle and the other modes.} $\theta$ is the mean of the
+dihedral angles about the bond, built from internal coordinates. The other
+$N-1$ modes $q$ are displacements from a path $\theta\mapsto$ geometry. The
+path is rigid (the rest of the molecule is the same at every angle),
+displaced towards the relaxed geometry at each angle, or passed exactly
+through the minima along the torsion. All the quantities the method needs
+are taken from frequency calculations on a grid of angles along the path
+and stored as Fourier series in $\theta$ in \opt{rotorfile}:
+\begin{itemize}
+\item the potential $V_0(\theta)$ and the kinetic coefficient $B(\theta)$ of
+  the torsion;
+\item the linear couplings $V_m(\theta)$ of the other modes (the gradient
+  along $q_m$; zero on a fully relaxed path);
+\item the quadratic couplings $V_{mn}(\theta)$ (the change of the Hessian of
+  the other modes along the torsion);
+\item the kinetic couplings ($b_m$, $g_m$, $D_{mn}$, $T_{mn}$) between the
+  torsion and the other modes;
+\item the dipole moment $\mu_0(\theta)$ and its derivatives
+  $\partial\mu/\partial q_m(\theta)$.
+\end{itemize}
+The cubic and quartic constants of the other modes, their higher dipole
+derivatives and the kinetic terms of their curvilinear coordinates come
+from an ordinary anharmonic finite-difference run at the minimum
+(\prog{anh\_fd.py}), moved to the path. They are taken as independent of
+$\theta$.
+
+\paragraph{Zero order: the hindered rotor.} The torsion alone, with
+$H_0=p_\theta B(\theta)p_\theta+V_0(\theta)$, is diagonalised in the basis $e^{im\theta}$,
+$|m|\le\opt{rotorbasis}$ \notes{Sec.~cl:rot:zero}. Its eigenstates are the
+\emph{rotor levels} $r$, with energies $\varepsilon_r$. They range from the
+free-rotor ladder $Bm^2$ (no barrier) to a harmonic-like ladder at the
+bottom of the wells, with tunnelling splittings in between. The change of the zero-point energy of
+the other modes along $\theta$, which can be as large as a small barrier,
+enters at second order through the quadratic couplings. The levels are
+taken as real functions of $\theta$. Levels closer than \opt{rotordegen}
+(the $\pm m$ pairs of a free rotor, the tunnelling pairs of a methyl) form
+a \emph{cluster} and are always treated together, so the results do not
+depend on how a degenerate pair is chosen \notes{Sec.~cl:rot:real}.
+Modes of very low frequency that are strongly coupled to the torsion can be
+added to the zero order with \opt{rotormodes}. The zero order is then
+diagonalised in the product basis, with \opt{rotorzmax} limiting the
+oscillator states \notes{Sec.~cl:rot:softzero}.
+
+\paragraph{The levels as modes.} The levels up to \opt{rotormax} are kept.
+Each kept level becomes one more ``mode'' with occupation 0 or 1, and
+exactly one level is occupied in every state \notes{Sec.~cl:rot:ext}. The
+energy is then again a sum over modes,
+$\sum_m\omega_mn_m+\varepsilon_r$, and the couplings of the torsion with
+the other modes are operators such as $a_m^\dagger|r\rangle\langle s|$:
+they create a quantum of mode $m$ while the rotor goes from level $s$ to
+level $r$. Phase~1 applies to them the same perturbation theory and the
+same resonance tests (\opt{fermithres}, \opt{ddthres}) as to the
+vibrational terms \notes{Sec.~cl:rot:second}:
+\begin{itemize}
+\item a term whose energy change is small compared with its coupling is
+  \emph{resonant}, and it is kept in the effective Hamiltonian;
+\item the other terms are removed, and they give second-order corrections:
+  the shift of the levels by the coupling to the other modes, which
+  includes the relaxation of the molecule and the reduction of the moment
+  of inertia, and the dependence of every vibrational frequency on the
+  rotor level.
+\end{itemize}
+The low levels, those less than \opt{rotorblock} above the lowest one, form
+one block in which every pair is resonant \notes{Sec.~cl:rot:poly}. The
+resonant terms form a set that is completed until it is stable under the
+second-order rule \notes{Sec.~cl:rot:set}. With
+\opt{rotorlevelmodes}~$=1$ the result is written to \file{dumpedparams} as
+an ordinary set of modes and resonances. Phases~2a and 2b then build and
+diagonalise the polyads with the levels as modes, as they do for any
+molecule.
+
+\paragraph{The dipole and the bands of the rotor.}
+\notes{Sec.~cl:rot:dipole} The dipole between the levels gives three kinds
+of band, all listed in \file{leveldipoles}:
+\begin{itemize}
+\item \emph{torsional bands} $r\to s$, between two levels, from
+  $\mu_0(\theta)$, at $\varepsilon_s-\varepsilon_r$: the far-infrared
+  spectrum of the torsion;
+\item the \emph{fundamental of each other mode with the rotor in level
+  $r$}: its dipole derivative and, through the second-order energies, its
+  frequency depend on the level, so a populated torsional ladder splits a
+  band into a sequence;
+\item \emph{bands with a change of level} (type \texttt{ROTCHANGE}): a
+  quantum of mode $m$ created while the level goes from $s$ to $r$, at
+  $\omega_m+\varepsilon_r-\varepsilon_s$. These are torsional side bands of
+  the fundamentals.
+\end{itemize}
+The overtones and combinations of the other modes keep their usual
+second-order dipole.
+
+\paragraph{Nuclear spin.} For a methyl group the rotation by $120^\circ$
+permutes three identical nuclei, so the rotor levels fall into symmetry
+classes, $m\bmod 3$, and the Pauli principle gives each class a
+nuclear-spin statistical weight: 4, 2, 2 for CH$_3$, 11, 8, 8 for CD$_3$
+\notes{Sec.~cl:rot:spin}. These weights multiply the thermal populations
+of the levels. \prog{anh\_irotor.py collect} writes them in
+\file{rotorspin}, phase~1 attaches them to the levels (\opt{rotorspinfile}),
+and \prog{anh\_sample.py -{}-levels} weights the starting states by them.
+An OH group has a single class.
+
+\section{The procedure step by step}\label{sec:rot-steps}
+
+The steps below take a molecule from its optimised geometry to a thermal
+spectrum. Each step names the programs (Chapter~\ref{ch:programs}), the
+files, what to check and how to decide. The jobs of steps~2, 4 and~5 are
+ordinary frequency calculations (energy, gradient, Hessian, dipole
+derivatives); they are the expensive part.
+
+\subsection*{1. The reference geometry}
+Optimise the main minimum tightly and run a frequency calculation there
+with the method and settings of all the later jobs. Every job of the
+procedure needs energies that are consistent within about
+0.1~cm$^{-1}$ ($5\times10^{-7}$~hartree) across geometries: use tight SCF
+convergence and the same large integration grid for all of them, and keep
+the orientation fixed. If the torsion has other minima (the trans
+orientation of an OH, for example), optimise each of them as well, with its
+own symmetry, and run a frequency calculation there.
+
+\subsection*{2. The grid of angles}
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py grid REF.fchk grid0 --template job.gjf --ext .gjf
+\end{lstlisting}
+The top is found automatically; give \texttt{-{}-bond B C} if the program
+asks for it. The program symmetrises the reference and writes one geometry
+per angle, by default every 15$^\circ$ over the part of the circle that
+symmetry does not give: 5 jobs for a methyl on a planar frame, 7 for a
+phenol-like OH, 13 for an OH without a twofold axis
+\notes{Sec.~cl:rot:scan}. With secondary minima, use
+\texttt{-{}-minima MIN1.fchk \ldots} at once (step~3). Run the jobs.
+
+\subsection*{3. Collect, and choose the path}
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py collect grid0/rot_000.00.fchk grid0/rot_015.00.fchk ... --out rot0
+\end{lstlisting}
+The job at $\theta=0$ comes first. \texttt{collect} writes \file{rotorfile},
+\file{freqsfile}, \file{rotorspin} and \file{irotor.npz} in \texttt{rot0}.
+Read its terminal output with the following checks:
+\begin{description}
+\item[Equivalent points agree within \ldots] the numerical noise of the
+  jobs. It should be at most about 0.1~cm$^{-1}$; more means the SCF or the
+  integration grid is not tight enough. Repeat the jobs before going on.
+\item[check: dV0/dtheta] the derivative of the Fourier series of the energy
+  against the gradient of the jobs along $\theta$: an independent check of
+  the series and of the jobs. With a converged grid it is of the order of
+  the noise.
+\item[convergence, largest coefficient of each harmonic] the last
+  harmonics of every term. An omitted harmonic shifts a level by at most
+  its coefficient \notes{Sec.~cl:rot:limits}, so when the last ones are
+  above the accuracy you want for the levels (0.1~cm$^{-1}$ is a sensible
+  target), refine the grid (\texttt{grid -{}-step 10} or 5).
+\item[lowest rotor levels; error of the zero-point energy for both frames]
+  \texttt{-{}-rotor-frame auto} keeps the frame with the smaller error;
+  you rarely need to change it.
+\item[largest relaxation predicted by one Newton step] the decision of the
+  path, below.
+\end{description}
+The path \notes{Sec.~cl:rot:scan}:
+\begin{enumerate}
+\item If the largest Newton relaxation is below 0.2, the rigid path is
+  accurate enough: go to step~4 with \texttt{rot0}.
+\item Otherwise displace the path by one Newton step:
+  \texttt{grid REF.fchk grid1 -{}-newton rot0 -{}-template job.gjf},
+  compute the new jobs and run \texttt{collect} on them. Repeat once more
+  if the new relaxation is still above 0.2.
+\item If the torsion has secondary minima, pass the path through them:
+  \texttt{grid REF.fchk grid1 -{}-minima MIN1.fchk \ldots}, and add
+  \texttt{-{}-newton rot0} if the barriers between them still relax. The
+  grid points that fall on a minimum reuse its frequency calculation.
+\item On any displaced path, run \texttt{collect} with
+  \texttt{-{}-relaxed-slope}. At the relaxed points (the minima, and
+  relaxed-scan points) the slope of the path is then taken exactly from
+  their Hessian; where the path turns quickly, a Fourier slope from a
+  15$^\circ$ grid can be badly wrong. Among the variants, take the one with
+  the smallest zero-point error, the smallest linear couplings
+  ($\max|V_m/\omega_m|$) and a check of dV0/dtheta at noise level.
+\end{enumerate}
+
+\subsection*{4. The anharmonic field of the other modes}
+Run \prog{anh\_fd.py} at the reference geometry, as for any anharmonic
+calculation (Section~\ref{sec:run-fd}), in curvilinear coordinates so that
+every job also returns its gradient:
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_fd.py prepare REF.fchk --code gaussian --template tpl.json \
+        --symmetry --coords curvilinear --dir fd
+# run the jobs of fd, then:
+python3 CODEDIR/tools/anh_irotor.py field fd rot1
+\end{lstlisting}
+\texttt{rot1} is the directory of the \texttt{collect} you chose in
+step~3. \texttt{field} writes \file{phi3file}, \file{phi4file},
+\file{dmu2file}, \file{dmu3file}, \file{g3file} and \file{g4file} there, in
+the coordinates of the rotor. An existing anharmonic run of the molecule can
+be reused, if it was made at the same reference geometry. Check two lines:
+\begin{description}
+\item[the jobs against the grid at theta = 0] the Hessian and gradient of
+  the run, moved to the path, against those of the grid. With the same
+  method for both they agree within a fraction of a cm$^{-1}$; a large
+  difference means the run and the grid do not belong together (another
+  method, geometry or orientation).
+\item[q modes mixed with the modes of the jobs] modes of the rotor
+  coordinates that are mixtures of the normal modes of the run (largest
+  share below 0.99). Their semi-diagonal quartic constants contain constants
+  the run did not measure. Two more jobs per mode make them exact:
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py field fd rot1 --mixed-prepare mixed
+# run the jobs of mixed (same method), then:
+python3 CODEDIR/tools/anh_irotor.py field fd rot1 --mixed-jobs mixed/*.fchk
+\end{lstlisting}
+  The log then gives the largest change of the written constants, and
+  separately that of the constants with a torsion index. The latter are not
+  written; they are used only to move the constants to the path. The
+  preparation needs only \file{manifest.json} of the run, so these jobs can
+  run together with those of the run.
+\end{description}
+
+\subsection*{5. Phase 1}
+The directory of step~3 now holds the whole input of phase~1. Add to
+\file{inp}, besides the usual options of a curvilinear run
+(Chapter~\ref{ch:inputs}):
+\begin{lstlisting}
+curvilinear = 1
+g3file = "g3file"
+g4file = "g4file"
+rotor = 1
+rotorfile = "rotorfile"
+rotorspinfile = "rotorspin"
+rotormax = 1000.
+rotorlevelmodes = 1
+\end{lstlisting}
+\opt{nmodes} is the number of modes of \file{freqsfile}, the other modes
+($N-1$). Run phase~1 and check:
+\begin{itemize}
+\item the log line \texttt{rotor:}, with the number of other modes, of
+  levels and of resonances found in each step, and the warnings of the
+  rotor (Chapter~\ref{ch:trouble});
+\item \file{rotorlevels}: the levels you expect (Section~\ref{sec:rot-read}).
+\end{itemize}
+Then converge the parameters of the rotor. Each check is a rerun of
+phase~1, which takes seconds to minutes:
+\begin{description}
+\item[\opt{rotorbasis}] raise it (e.g.\ from 30 to 45) and compare the
+  energies of \file{rotorlevels} up to \opt{rotormax}. They should not
+  change beyond the accuracy you want. A nearly free methyl needs more
+  basis functions than a high barrier.
+\item[\opt{rotormax}] it must cover the rotor energies that matter: the
+  highest energy of the starting states (\texttt{-{}-Emax} of
+  \prog{anh\_sample.py}), or several $k_BT$ above the ground state for a
+  thermal spectrum, plus a margin for the levels they couple to. The
+  warning \texttt{elements of X\_m left out \ldots{} raise rotormax} says
+  it is too low.
+\item[\opt{rotormodes}] no tool chooses them yet. Candidates are modes
+  below a few hundred cm$^{-1}$ with large linear or quadratic couplings to
+  the torsion (\texttt{Vm} and \texttt{Vmn} of \file{rotorfile} large
+  compared with $\omega_m$). Add one, rerun, and keep it if the levels below
+  \opt{rotormax} move by more than about 1~cm$^{-1}$. Then raise
+  \opt{rotorzmax} until they stop moving \notes{Sec.~cl:rot:softzero}.
+  Default: none.
+\item[\opt{rotorblock}, \opt{rotorewin}] the defaults suit most cases. Set
+  \opt{rotorewin} to about the highest energy of interest in the low modes
+  when those are thermally populated (Chapter~\ref{ch:inputs}).
+\end{description}
+
+\subsection*{6. Starting states, phases 2a and 2b}
+With \opt{rotorlevelmodes}~$=1$, \file{dumpedparams} has the other modes
+followed by the kept levels, and \file{levelmodes} gives the map. Every
+starting state must have exactly one level occupied, otherwise phases~2a
+and 2b stop at the start. Make the starting states with
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_sample.py --levels levelmodes ...
+\end{lstlisting}
+(Section~\ref{sec:run-sample}). It enumerates or samples the states with
+one level occupied, gives each the nuclear-spin weight of its level, and
+writes the weighted counts of states that \prog{anh\_assemble.py} uses.
+The rest is as for any molecule: \prog{anh\_jobs.py} prepares the jobs,
+phases~2a and 2b run them, \prog{anh\_assemble.py} gives the thermal or
+microcanonical spectrum (Sections~\ref{sec:run-jobs},
+\ref{sec:run-assemble}). Phase~2b refuses \opt{rotconsthist},
+\opt{rotconsthist2} and \opt{rotstates} with the levels as modes.
+
+\section{Reading the results}\label{sec:rot-read}
+
+\paragraph{\file{rotorlevels}.} One line per zero-order level, with:
+\begin{itemize}
+\item its energy above the lowest level;
+\item $\langle p_\theta^2\rangle$, which is $m^2$ for a free rotor and
+  smaller for a level trapped in a well;
+\item the largest free-rotor component $|m|$ with its weight, which tells
+  a free-rotor-like level (weight near 1) from a hindered one (weight
+  spread over several $m$);
+\item the symmetry class and the spin weight.
+\end{itemize}
+Below the barrier the levels come in groups of $n$, one per well, split by
+tunnelling: for a methyl, a pair and a single level of different classes.
+The splittings are small for a high barrier and grow towards the top. Above
+the barrier the ladder turns into the free-rotor one, with pairs
+$\pm m$. The levels of the lowest well compare with the torsional
+frequencies of experiment, and the tunnelling splittings with the A--E
+splittings of methyl rotors in high-resolution spectra.
+
+\paragraph{\file{levelmodes} and \file{leveldunham}.} The frequency of a
+level in \file{levelmodes} is its zero-order energy plus its second-order
+shift, i.e.\ the effect of the other modes. \file{leveldunham} gives the
+diagonal energies of all the modes, levels included, in the form of
+\file{dunhamparams}. The anharmonic constants between a level and a mode
+there say how much the frequency of that mode changes when the rotor is in
+that level.
+
+\paragraph{\file{rotorparams}.} The resonant couplings between levels and
+modes: \texttt{h1} lines are first-order terms
+($a_m^\dagger|r\rangle\langle s|$), \texttt{h2} lines second-order ones. A
+large \texttt{h1} coefficient between two levels and one quantum of a mode,
+at a small energy difference, mixes torsion and vibration. Such modes are
+candidates for \opt{rotormodes}.
+
+\paragraph{\file{leveldipoles}.} For each pair of levels it gives the
+wavenumber and intensity of the torsional band from the lower level, and
+whether that band is in the band list. For each other mode it gives the
+dipole of its fundamental with each level occupied, and the side bands with
+a change of level. A fundamental whose dipole changes strongly from level to
+level, or a side band whose coefficient is comparable to the fundamental,
+gives structure that changes with temperature.
+
+\paragraph{The spectrum.} The bands of the rotor appear in the histograms
+of phase~2b like any other band:
+\begin{itemize}
+\item the torsional bands, at the differences of the level energies (far
+  infrared);
+\item the side bands near each fundamental that has them;
+\item the sequence of each fundamental from the populated levels.
+\end{itemize}
+Their weight grows with temperature as the excited levels are populated,
+with the spin weights of their classes. \prog{anh\_assign.py} labels the
+eigenstates by the modes of \file{dumpedparams}: the modes after the other
+modes are the levels, in the order of \file{levelmodes}
+(Section~\ref{sec:run-assign}). What can be compared with experiment:
+\begin{itemize}
+\item the torsional frequencies and splittings, with far-infrared,
+  microwave or jet spectra;
+\item the band positions and their shift with temperature;
+\item the integrated intensities.
+\end{itemize}
+Rotational contours of the torsional bands are not computed ($J=0$,
+Section~\ref{sec:rot-limits}).
+
+\section{What the method leaves out}\label{sec:rot-limits}
+The approximations of the implementation, discussed with their justification
+in \notes{Sec.~cl:rot:limits}:
+\begin{itemize}
+\item one rotor per molecule; no NH$_2$; no top on a bond in a ring;
+\item $J=0$: the coupling of the internal rotation with the overall
+  rotation is not included, so \opt{vibrot} and the histograms of the
+  rotational constants cannot be combined with the levels as modes;
+\item the cubic and quartic constants of the other modes, their higher
+  dipole derivatives and kinetic terms do not depend on $\theta$; the
+  couplings with a torsion index do, through \opt{rotorfile};
+\item the second-order dipole terms of $\mu_0(\theta)$ are left out (about
+  0.5\,\% of the intensity in the test model);
+\item second-order perturbation theory around the zero order, with the
+  levels up to \opt{rotormax};
+\item the nuclear-spin weights use only the rotation of the top, so they
+  are approximate when the bond lies on a twofold axis of the rest of the
+  molecule (toluene, 2-methylpyrene).
+\end{itemize}
