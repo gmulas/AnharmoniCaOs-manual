@@ -34,7 +34,10 @@
   largest component of the level in the basis (the free-rotor quantum
   number $|m|$, with the weights of $\pm m$ summed, and the quanta of the
   modes of \opt{rotormodes}) with its weight, and the mean quanta of those
-  modes. The levels are real functions of $\theta$ (combinations of
+  modes, then the symmetry class of the level (\opt{rotorspinfile}), the
+  part of its eigenvector in that class (1 for a level of one class) and its
+  nuclear-spin weight (1 without \opt{rotorspinfile}). The levels are real
+  functions of $\theta$ (combinations of
   $\cos m\theta$ and $\sin m\theta$) \notes{Sec.~cl:rot:real}.
 \item[\file{rotorparams}] \experimental{} With \opt{rotor}~$=1$: the
   terms of the effective Hamiltonian that act on the internal rotor, in
@@ -63,8 +66,12 @@
   line: its number, \texttt{mode} with the number of the mode in
   \file{freqsfile} or \texttt{level} with the level $r$ of
   \file{rotorlevels}, and its frequency (for a level
-  $\varepsilon_r-\varepsilon_0$ plus its second-order energy). The
-  columns of the starting states of phases~2a and 2b follow this order.
+  $\varepsilon_r-\varepsilon_0$ plus its second-order energy); a level
+  line ends with its symmetry class and its nuclear-spin weight, as in
+  \file{rotorlevels}. The
+  columns of the starting states of phases~2a and 2b follow this order;
+  \prog{anh\_sample.py -{}-levels} reads this file
+  (Section~\ref{sec:run-sample}).
 \item[\file{leveldipoles}] \experimental{} With \opt{rotor}~$=1$ and
   \opt{rotorlevelmodes}~$=1$: the dipole between the rotor levels and the
   bands made of it. One line per pair of levels $r<s$: $r$, $s$, their
