@@ -1241,8 +1241,11 @@ Hessian, dipole derivatives) at each geometry, with tight SCF
 convergence and the same large integration grid for all: a barrier of a
 few cm$^{-1}$ needs energies consistent within 0.1~cm$^{-1}$.
 
-\texttt{collect} reads the formatted checkpoint files of those jobs, the
-one at $\theta=0$ first. It completes the circle by symmetry and writes
+\texttt{collect} reads the results of those jobs, the one at $\theta=0$
+first: any result file that \prog{anh\_fd.py} reads (a Gaussian
+\file{.fchk}, an ORCA \file{.hess}, as \prog{anh\_fd\_pyscf.py} also
+writes, or an NWChem \file{.fd\_ddipole}; Section~\ref{sec:run-fd}), with energy, gradient, Hessian and dipole
+derivatives. It completes the circle by symmetry and writes
 in \texttt{DIR}:
 \begin{itemize}
 \item \file{rotorfile}, the Fourier series of every term, with the
@@ -1261,7 +1264,11 @@ in \texttt{DIR}:
   ATOM=I} (atoms numbered from 1, repeated for several atoms). A methyl of
   hydrogens has the weights 4, 2, 2 (classes $m \equiv 0, 1, 2 \pmod 3$),
   a CD$_3$ 11, 8, 8; the file gives them relative to their mean, which is
-  the weight of a level at high temperature;
+  the weight of a level at high temperature \notes{Sec.~cl:rot:spin}.
+  Only the rotation of the top is used: when the bond lies on a twofold
+  axis of the rest of the molecule (toluene, 2\textendash methylpyrene)
+  the true classes are those of the whole molecule and the weights are
+  approximate;
 \item \file{irotor.npz}, with the values on the grid and the Cartesian
   displacements of the modes.
 \end{itemize}
@@ -1393,6 +1400,40 @@ methyl the constants are averaged over the three equivalent minima
 (nothing changes with \texttt{-{}-rotor-frame frame};
 \texttt{-{}-no-average} keeps the minimum of the jobs). The file
 \file{field.npz} holds the derivatives before and after these steps.
+
+\paragraph{Other options.}
+\begin{description}
+\item[\texttt{grid}] \texttt{-{}-step D} the spacing of the angles in
+  degrees (default 15); \texttt{-{}-angles A1 A2 \ldots} the angles
+  themselves, instead of the part of the circle that symmetry does not
+  give; \texttt{-{}-prefix P} the start of the names of the files (default
+  \texttt{rot\_}); \texttt{-{}-ext} the extension of the job files made
+  from \texttt{-{}-template} (default \texttt{.gjf});
+  \texttt{-{}-no-symmetry} neither symmetrises the reference nor uses the
+  operations, so the whole circle must be computed;
+  \texttt{-{}-newton-scale F} a fraction of the Newton step;
+  \texttt{-{}-minima-tol T} a minimum given to \texttt{-{}-minima} whose
+  Newton step is above \texttt{T} (default $10^{-4}$) is reported as not
+  relaxed.
+\item[\texttt{collect}] \texttt{-{}-nmax N} the highest harmonic written
+  (default 12, at most half the number of angles on the circle);
+  \texttt{-{}-thresh} and \texttt{-{}-thresh-mu} the smallest coefficient
+  written in \file{rotorfile} (defaults $10^{-6}$~cm$^{-1}$ and
+  $10^{-9}$~a.u.); \texttt{-{}-path-tol} below this displacement of the
+  path the path is taken as rigid (default $10^{-6}$);
+  \texttt{-{}-no-symmetry} uses the jobs as they are, without completing
+  the circle by symmetry (the jobs must then cover it);
+  \texttt{-{}-bond B C} as for \texttt{grid}.
+\item[\texttt{field}] \texttt{-{}-gstep H} the step of the differences
+  that give $g_{mn,kl}$ (default the step of the jobs);
+  \texttt{-{}-geomtol} the largest difference between the geometry of a
+  result and the one written by \prog{anh\_fd.py} (default
+  $10^{-5}$~bohr); \texttt{-{}-mixed-tol} the largest component of the
+  displacement of a job of \texttt{-{}-mixed-jobs} off its mode, relative
+  to the step (default $10^{-4}$); \texttt{-{}-npz-max N} the quartic
+  tensors go into \file{field.npz} only up to \texttt{N} coordinates
+  (default 40), since they grow as $N^4$.
+\end{description}
 
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
 

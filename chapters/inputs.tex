@@ -247,10 +247,13 @@ they are not in a release yet and may still change.
 \end{description}
 
 \subsection*{Internal rotor}
-\experimental{} Development line of internal rotors (issue~297): in this
-version phase~1 reads the rotor, writes its zero-order levels and the
-terms of the effective Hamiltonian that act on it; phases~2a and 2b do
-not use them yet, and every other file is the same as without the rotor.
+\experimental{} Development line of internal rotors (issue~297): phase~1
+reads the rotor, writes its zero-order levels and the terms of the
+effective Hamiltonian that act on it. With \opt{rotorlevelmodes}~$=0$
+(the default) phases~2a and 2b do not use them, and every other file is
+the same as without the rotor; with \opt{rotorlevelmodes}~$=1$
+\file{dumpedparams} carries the levels as extra modes for phases~2a and
+2b (Section~\ref{sec:run-irotor} for the procedure).
 \begin{description}
 \optentry{rotor}{0}{1}{\experimental{} 1: read \opt{rotorfile}, write the zero-order levels of the internal rotor in \file{rotorlevels} and the terms of the effective Hamiltonian that act on it in \file{rotorparams} (Chapter~\ref{ch:outputs}) \notes{Secs.~cl:rot:zero, cl:rot:second}. Nothing else changes. With \opt{curvilinear}~$=1$ the kinetic terms of \file{g3file} and \file{g4file} enter the rotor terms wherever the cubic and quartic constants do (\prog{anh\_irotor.py field} writes them in the coordinates of the rotor, Section~\ref{sec:run-irotor}); without it a field in curvilinear coordinates loses its kinetic part. It cannot be combined with \opt{shiftgeometry}.}
 \optentry{rotorfile}{"rotorfile"}{1}{\experimental{} With \opt{rotor}~$=1$: the Fourier coefficients of the rotor (Section~\ref{sec:files-in}).}

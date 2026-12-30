@@ -19,6 +19,43 @@
   \file{resonancecandidates} and give the file back with
   \opt{resonanceoverrides}. With \opt{shiftgeometry} the rotation of the
   normal modes can also cause it.
+\item[\texttt{rotor: the second-order resonances still grew after N passes}]
+  \experimental{} (\opt{rotor}~$=1$) The resonant set of the rotor is
+  grown pass by pass with the second-order rule until it stops changing;
+  it did not stop. The set is used as it is, but it is not stable: usually
+  \opt{ddthres} is so low, or \opt{rotorewin} so high, that the
+  second-order couplings of many overtones of the low modes become
+  resonant. Raise \opt{ddthres} or lower \opt{rotorewin}, and check the
+  size of the polyads \notes{Sec.~cl:rot:set}.
+\item[\texttt{rotor: N nonresonant cubic terms of the other modes are in the set of the rotor resonances}]
+  \experimental{} A warning: some cubic terms among the other modes,
+  which phase~1 removes by the contact transformation, have the same
+  change of quanta as a resonance of the rotor. They are kept in the
+  transformation (in $S_1$), as in the rest of phase~1, which means the
+  set of resonances is not closed under these terms. If N is large, compare
+  \file{resonanceslist} with the \texttt{set} lines of \file{rotorparams},
+  and consider lowering \opt{fermithres} so that those terms become
+  resonant \notes{Sec.~cl:rot:set}.
+\item[\texttt{rotor: N elements of X\_m left out with a vanishing denominator between levels above rotormax; raise rotormax}]
+  \experimental{} A second-order term couples a kept level with a level
+  above \opt{rotormax} at almost the same energy, so it cannot be treated
+  by perturbation theory, and it is dropped. Raise \opt{rotormax} so that
+  both levels are kept and the coupling becomes a resonance.
+\item[\texttt{rotor: largest imaginary part of the rotor terms \ldots{} written as real}]
+  (or \texttt{of the dipoles between the levels}) \experimental{} The
+  terms are real in the basis of real levels; an imaginary part larger
+  than rounding means that \opt{rotorfile} is not consistent (a
+  coefficient with the wrong symmetry, or a grid with noise). A small
+  value relative to the largest term can be ignored; a large one: check
+  the noise reported by \prog{anh\_irotor.py collect}
+  (Section~\ref{sec:run-irotor}).
+\item[\texttt{rotorspinfile: B or V0 of rotorfile have harmonics that are not multiples of the symmetry n}]
+  (and \texttt{level N is not of one symmetry class}) \experimental{} The
+  zero order mixes the symmetry classes of the rotor, so the levels have
+  mixed nuclear-spin weights (the average over their classes is used).
+  Expected when modes of the top are in \opt{rotormodes} with
+  \texttt{-{}-rotor-frame top}; otherwise \opt{rotorfile} and
+  \file{rotorspin} do not belong together, or the grid is noisy.
 \item[\texttt{freqsfile disables N modes in its 6th column}] That column
   was the choice of the fundamentals before 2026.11.1; it is now ignored.
   Choose the bands in \file{bandlist}.
