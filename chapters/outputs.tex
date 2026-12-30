@@ -72,6 +72,12 @@
   columns of the starting states of phases~2a and 2b follow this order;
   \prog{anh\_sample.py -{}-levels} reads this file
   (Section~\ref{sec:run-sample}).
+\item[\file{leveldunham}] \experimental{} With \opt{rotor}~$=1$ and
+  \opt{rotorlevelmodes}~$=1$: the deperturbed Dunham expansion of the
+  modes of \file{levelmodes}, in the format of \file{dunhamparams}
+  (the levels are modes with occupation 0 or 1); it gives the diagonal
+  energies that phases~2a and 2b use for these modes.
+  \prog{anh\_sample.py -{}-levels -{}-energy dunham} reads it.
 \item[\file{leveldipoles}] \experimental{} With \opt{rotor}~$=1$ and
   \opt{rotorlevelmodes}~$=1$: the dipole between the rotor levels and the
   bands made of it. One line per pair of levels $r<s$: $r$, $s$, their
