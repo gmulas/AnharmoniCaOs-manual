@@ -1218,7 +1218,7 @@ of the molecule.
 \paragraph{Commands.}
 \begin{lstlisting}
 python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
-                                    [--newton DIR]
+                                    [--newton DIR] [--minima [JOB ...]]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]]
@@ -1303,6 +1303,28 @@ apart) the series was twice the exact slope at 180$^\circ$. That
 inflated the coupling to the lowest out\textendash of\textendash plane
 mode and gave a zero\textendash point error of 82~cm$^{-1}$, which drops
 to 14~cm$^{-1}$ with the option.
+
+\paragraph{A path through the minima.} When the molecule has secondary
+minima along $\theta$, optimise every minimum first, each with its own
+symmetry, and compute a frequency calculation at each. Then run
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py grid MIN0.fchk OUTDIR --minima MIN1.fchk ...
+\end{lstlisting}
+with the main minimum as \texttt{REF}. The path passes exactly through
+the minima and their symmetry images, with the slope of the relaxed path
+there, and is as smooth as possible in between. The grid points that fall
+on a minimum are the minimum itself, and the terminal says which
+frequency calculation can be reused there. The rest of the procedure is
+unchanged. Over the barriers the minima alone do not fix the relaxation,
+so if \texttt{collect} still reports a large Newton relaxation run
+\texttt{grid} again with both options,
+\texttt{-{}-minima ... -{}-newton DIR}: the path then also follows the
+Newton step of \texttt{DIR} at the other angles, while the minima stay
+where they are. A calculation relaxed at a fixed $\theta$ (a transition
+state, a point of a constrained optimisation) can be given among the
+minima as well. On the OH model of the tests the path through the two
+minima comes 0.05 from the relaxed path in the middle, against 0.08 for
+the rigid path. With one Newton step as well it comes within $2\times10^{-4}$.
 
 \paragraph{Anharmonic constants.} \texttt{field} writes the cubic and
 quartic constants of the other modes (\file{phi3file},
