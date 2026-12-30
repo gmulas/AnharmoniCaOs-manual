@@ -1221,7 +1221,7 @@ python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
                                     [--newton DIR] [--minima [JOB ...]]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
-                                    [--relaxed-slope [TOL]]
+                                    [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
 \end{lstlisting}
 \texttt{grid} first makes the reference geometry \texttt{REF} (an
@@ -1249,6 +1249,16 @@ in \texttt{DIR}:
   known only as a cosine);
 \item \file{freqsfile}, with the wavenumbers of the other modes and the
   average of their dipole derivatives;
+\item \file{rotorspin}, the nuclear-spin weights of the levels for
+  \opt{rotorspinfile} (Section~\ref{sec:files-in}): the symmetry number of
+  the top (3 when it has three equivalent atoms, else 1) and the weight of
+  each class, computed from the permutation of the nuclei by the rotation
+  of the top and their spins, which are those of the isotope nearest the
+  mass of each atom in the jobs, or given with \texttt{-{}-nuclear-spin
+  ATOM=I} (atoms numbered from 1, repeated for several atoms). A methyl of
+  hydrogens has the weights 4, 2, 2 (classes $m \equiv 0, 1, 2 \pmod 3$),
+  a CD$_3$ 11, 8, 8; the file gives them relative to their mean, which is
+  the weight of a level at high temperature;
 \item \file{irotor.npz}, with the values on the grid and the Cartesian
   displacements of the modes.
 \end{itemize}
@@ -1709,6 +1719,28 @@ listed states, left out (the fractions of the others are then
 renormalised). The species fractions become equal (1/8 each in D$_{2h}$)
 quickly as the energy grows, so stratification matters most when the
 spectra depend on the species and the bins hold few sampled states.
+
+\paragraph{Levels of an internal rotor (optional).} \experimental{} With
+\texttt{-{}-levels levelmodes} (the file of phase~1 with
+\opt{rotorlevelmodes}~$=1$) the starting states are those of phases~2a and
+2b with the levels as modes: the vibrational modes of \file{levelmodes} and
+exactly one level occupied, with the energy of the level (its frequency in
+\file{levelmodes} minus that of level 0) added to the harmonic energy, as
+phase~2b bins them; \texttt{-{}-freqsfile} is not used. The enumeration
+goes over every level, \texttt{-{}-enum-states} counts the vibrational
+states shifted by each level, and a Wang--Landau move either adds or
+removes a quantum of a mode or moves the occupation to another level. Each
+state has the nuclear-spin weight of its level (\opt{rotorspinfile}; 1
+without it), which is its weight in the thermal and microcanonical sums:
+every line of the quantafiles gets it as its weight (times $N_b/K$ for the
+draws of \texttt{-{}-draws}), and \file{PREFIX\_dos.dat} has two more
+columns, \texttt{exact\_wcount} and \texttt{lngw}, the numbers of states
+weighted by it, which \prog{anh\_assemble.py -{}-lng} uses instead of the
+plain ones. \prog{anh\_jobs.py} and \prog{anh\_assemble.py} take the
+columns of the quantafiles from the \file{levelmodes} of the base
+directory when its \file{inp} has \opt{rotorlevelmodes}~$=1$. The option
+does not work yet with \texttt{-{}-energy dunham}, \texttt{-{}-require},
+\texttt{-{}-species}, \texttt{-{}-stratify} or \texttt{-{}-hstrata}.
 
 \section{\prog{anh\_jobs.py}}\label{sec:run-jobs}
 
