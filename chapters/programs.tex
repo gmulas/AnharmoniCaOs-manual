@@ -1223,6 +1223,9 @@ python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
+                                    [--mixed-jobs RESULT ...]
+python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR --mixed-prepare MDIR
+                                    [--mixed-modes LIST] [--mixed-step H]
 \end{lstlisting}
 \texttt{grid} first makes the reference geometry \texttt{REF} (an
 \texttt{.xyz} file in \AA{}ngstr\"om, or a result file read by
@@ -1362,7 +1365,25 @@ modes of the run and those of the rotor. The quartic constants are
 measured only along the modes of the run, as in \prog{anh\_fd.py}: the
 terminal lists the modes of the rotor that are mixed with them (largest
 share below \texttt{-{}-mixed}, default 0.99), whose semi\textendash
-diagonal quartic constants are less accurate. The constants are moved
+diagonal quartic constants are less accurate. Two calculations along each
+of those modes make them exact:
+\texttt{field JOBSDIR DIR -{}-mixed-prepare MDIR} writes them in
+\texttt{MDIR} (\file{qNNNp} and \file{qNNNm}, $\pm$ the step of the run
+along mode NNN of the rotor from the reference of the jobs, as
+\file{.xyz} files and job files made from the template and the program
+of the run, with the gradient added as for \texttt{-{}-coords
+curvilinear}; \texttt{-{}-template FILE -{}-ext .gjf} uses another
+template, with \texttt{@GEOMETRY@} and \texttt{@NAME@} as for
+\texttt{grid}). It needs only \file{manifest.json} of the run, so it can
+be done before the jobs of the run are finished. \texttt{-{}-mixed-modes}
+chooses the modes (for instance \texttt{3,7-9}, or \texttt{all}) and
+\texttt{-{}-mixed-step} the step. Run them with the method and settings of
+the run (energy, gradient, Hessian, dipole derivatives), then give their
+results to \texttt{field} with \texttt{-{}-mixed-jobs}: the quartic
+constants with two indices of their mode and the third dipole derivatives
+then come from them (on the model of the tests within
+$10^{-4}$ relative, where they were off by up to 96~cm$^{-1}$), and the
+terminal marks those modes as measured. The constants are moved
 from the reference of the jobs (a minimum) to the path at $\theta=0$, and
 the Hessian and gradient moved there are compared with the grid at
 $\theta=0$: with the same method for both, the differences are small
