@@ -85,9 +85,13 @@
   modes in \file{dumpedparams}, the three components of the dipole
   $\langle r|\mu|s\rangle$ (a.u.), the wavenumber
   $\varepsilon_s-\varepsilon_r$ and the intensity from level $r$
-  (km/mol), and \texttt{both} if the band is in \file{dumpedparams}
-  (effective dipole at least \opt{bandthres}) or \texttt{off}; pairs
-  closer than \opt{rotordegen}, or with an effective dipole below
+  (km/mol), \texttt{both} if the band is in \file{dumpedparams}
+  (effective dipole at least \opt{bandthres}) or \texttt{off}, and the
+  three components of the constant part of the second-order dipole
+  (\opt{rotormu2}; zero with \opt{rotormu2}~$=0$). The band takes the sum
+  of the two dipoles, and its wavenumber and intensity in this file are
+  those of the sum. Pairs closer than \opt{rotordegen}, or with both the
+  effective dipole of zero order and that of the sum below
   \opt{bandthres}/100, are not listed. Then, for each mode $m$ outside
   \opt{rotormodes}, the first-order dipole that creates a quantum of $m$
   while the level goes from $s$ to $r$ \notes{Eq.~cl:rot-mu1C}: one line
