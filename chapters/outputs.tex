@@ -26,6 +26,18 @@
   (\opt{coriolisthres}), with $\xi$ and $\omega_l-\omega_k$. To compare
   $\alpha$ with Gaussian's, use a small \opt{coriolisj}; Gaussian also
   leaves out some pairs of near-degenerate modes of large molecules.
+  With an internal rotor (\opt{rotorlevelmodes}~$=1$) the modes are those
+  of \file{dumpedparams} (map in \file{levelmodes}): \texttt{Be} is
+  $R_{\tau\tau}$ of \opt{rotorjfile} at $\theta=0$; for a level mode $r$
+  $B=B_{\mathrm e}+\texttt{dB0}-\alpha_r$ in the state with level $r$
+  and no quanta of the other modes (its occupation $n_r$ is 0 or 1, without
+  the $\frac12$); \texttt{beta r s} between two levels couples them;
+  \texttt{gamma m r}, the part of $\alpha_m$ of another mode $m$ that
+  depends on the level, gives $\alpha_m+\gamma_{mr}$ in the states with
+  level $r$; \texttt{coriolis t r s} between two levels are the torsional
+  Coriolis pairs, whose $J$-linear term is left out of the constants. The
+  log gives the largest elements of the effective rotational Hamiltonian
+  that the file cannot hold.
 \item[\file{rotorlevels}] \experimental{} With \opt{rotor}~$=1$: the
   zero-order levels of the internal rotor (with the modes of
   \opt{rotormodes}) up to \opt{rotormax}. The header gives the basis and

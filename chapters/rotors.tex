@@ -313,6 +313,18 @@ phase~1, which takes seconds to minutes:
   when those are thermally populated (Chapter~\ref{ch:inputs}).
 \end{description}
 
+For the rotational constants of the states, run \prog{anh\_irotor.py
+collect} with \texttt{-{}-overall-rotation} in step~3, which writes
+\file{rotorjfile}, and add \texttt{vibrot = 1}: phase~1 then writes
+\file{vibrotparams} over the modes of \file{dumpedparams}
+(Chapter~\ref{ch:outputs}) \notes{Sec.~cl:rot:J}. The constant of a level
+includes the effect of the internal angular momentum through the second
+order in $\frac12\{p_\theta,w_\tau\}$ (for a symmetric top, the formula
+of Herschbach); pairs of levels for which that term is too large to be a
+perturbation at $J=\opt{coriolisj}$ (\opt{coriolisthres}) are left out
+and listed as torsional Coriolis pairs. A high barrier gives the constants
+of the rigid conformer for the lowest level. Not yet with \opt{rotormodes}.
+
 \subsection*{6. Starting states, phases 2a and 2b}
 With \opt{rotorlevelmodes}~$=1$, \file{dumpedparams} has the other modes
 followed by the kept levels, and \file{levelmodes} gives the map. Every
@@ -402,9 +414,13 @@ The approximations of the implementation, discussed with their justification
 in \notes{Sec.~cl:rot:limits}:
 \begin{itemize}
 \item one rotor per molecule; no NH$_2$; no top on a bond in a ring;
-\item $J=0$: the coupling of the internal rotation with the overall
-  rotation is not included, so \opt{vibrot} and the histograms of the
-  rotational constants cannot be combined with the levels as modes;
+\item the coupling of the internal rotation with the overall rotation is
+  included in phase~1 only (\opt{vibrot}~$=1$, \opt{rotorjfile}: the
+  rotational constants of the states, without \opt{rotormodes}); the
+  histograms of the rotational constants of phase~2b cannot be combined
+  with the levels as modes yet; in \file{vibrotparams}, the terms with one
+  quantum of another mode and a change of level, and those of four
+  operators, are left out (the log gives the largest);
 \item the cubic and quartic constants of the other modes, their higher
   dipole derivatives and kinetic terms do not depend on $\theta$; the
   couplings with a torsion index do, through \opt{rotorfile};
