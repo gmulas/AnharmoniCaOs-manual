@@ -280,9 +280,24 @@ phase~1, which takes seconds to minutes:
 \item[\opt{rotormax}] it must cover the rotor energies that matter: the
   highest energy of the starting states (\texttt{-{}-Emax} of
   \prog{anh\_sample.py}), or several $k_BT$ above the ground state for a
-  thermal spectrum, plus a margin for the levels they couple to. The
-  warning \texttt{elements of X\_m left out \ldots{} raise rotormax} says
-  it is too low.
+  thermal spectrum, plus a margin for the levels they couple to: at least
+  the frequency of the modes coupled most strongly to the rotor. The levels
+  above \opt{rotormax} are not modes of the effective Hamiltonian, so a
+  coupling of a kept level to one of them, through one quantum of another
+  mode, can never be resonant; when it is quasi-resonant it is treated by
+  perturbation theory with a small denominator, and the second-order terms
+  of the kept levels involved become much too large. Phase~1 warns about
+  it (\texttt{first-order couplings between \ldots{} levels above rotormax
+  pass the resonance rule}, Chapter~\ref{ch:trouble}) and names the levels
+  and their partners. A warning about the highest kept levels is normal:
+  above any \opt{rotormax} they have partners, since the levels become
+  denser with energy. What matters is that the levels and bands you use do
+  not change when you raise \opt{rotormax}: compare \file{levelmodes} and,
+  for the levels of your starting states, the spectrum
+  \notes{Sec.~cl:rot:unkept}. Left unchecked, the effect can put states of
+  phase~2 below the ground state. The warnings
+  \texttt{elements of X\_m left out \ldots{} raise rotormax} and the one
+  above both say that \opt{rotormax} is too low for the levels they name.
 \item[\opt{rotormodes}] no tool chooses them yet. Candidates are modes
   below a few hundred cm$^{-1}$ with large linear or quadratic couplings to
   the torsion (\texttt{Vm} and \texttt{Vmn} of \file{rotorfile} large
@@ -393,7 +408,11 @@ in \notes{Sec.~cl:rot:limits}:
 \item the second-order dipole terms of $\mu_0(\theta)$ are left out (about
   0.5\,\% of the intensity in the test model);
 \item second-order perturbation theory around the zero order, with the
-  levels up to \opt{rotormax};
+  levels up to \opt{rotormax}; the couplings to the levels above it are
+  only perturbative, which fails for the highest kept levels (their
+  partners just above \opt{rotormax} are quasi-resonant): converge
+  \opt{rotormax} so that the levels you use are far enough below it
+  (step~5 of Section~\ref{sec:rot-steps});
 \item the nuclear-spin weights use only the rotation of the top, so they
   are approximate when the bond lies on a twofold axis of the rest of the
   molecule (toluene, 2-methylpyrene).
