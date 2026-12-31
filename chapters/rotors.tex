@@ -364,10 +364,12 @@ of phase~2b like any other band:
 \item the sequence of each fundamental from the populated levels.
 \end{itemize}
 Their weight grows with temperature as the excited levels are populated,
-with the spin weights of their classes. \prog{anh\_assign.py} labels the
-eigenstates by the modes of \file{dumpedparams}: the modes after the other
-modes are the levels, in the order of \file{levelmodes}
-(Section~\ref{sec:run-assign}). What can be compared with experiment:
+with the spin weights of their classes. \prog{anh\_assign.py} tells which
+transitions make up each band and names the rotor levels in them:
+\texttt{L1} is the first excited level, \texttt{$\nu$23+L1} a quantum of
+mode~23 with the rotor in level~1, and a band \texttt{L0$\to$L1} the
+torsional fundamental (Section~\ref{sec:run-assign}). What can be
+compared with experiment:
 \begin{itemize}
 \item the torsional frequencies and splittings, with far-infrared,
   microwave or jet spectra;

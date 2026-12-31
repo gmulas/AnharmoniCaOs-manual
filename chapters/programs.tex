@@ -2295,6 +2295,25 @@ the initial states with their share of the band
 A band written with a minus sign, e.g.\ \texttt{$\nu$18-$\nu$4}, is a
 difference band, from a state with $\nu_4$ excited to one with $\nu_{18}$.
 
+\paragraph{Internal rotors.} With the rotor levels as modes
+(\opt{rotorlevelmodes}~$=1$, Chapter~\ref{ch:rotors}) the program reads
+\file{levelmodes} in the run directories and names the states with it:
+the vibrational modes with their numbers in \file{freqsfile} (also when
+\opt{rotormodes} takes some of them into the rotor), the rotor level~$r$
+as \texttt{L}$r$. Level~0, the level of the ground state, is not written:
+\texttt{$\nu$12} is one quantum of mode~12 with the rotor in level~0,
+\texttt{$\nu$12+L1} the same quantum with the rotor in level~1,
+\texttt{L1} the first excited level alone. A band with a change of level
+writes it as \texttt{L}$r\to$\texttt{L}$s$ (\texttt{L$r$->L$s$} with
+\texttt{-{}-ascii}): \texttt{L0$\to$L1} is the torsional fundamental,
+\texttt{$\nu$24+L0$\to$L1} a combination band of mode~24 with it,
+\texttt{$\nu$24+L1$\to$L2} its sequence band from level~1. The header
+gives each level that appears with its energy above level~0, as in
+\file{levelmodes}. When levels lie within one energy bin of level~0 (the
+tunnelling components of a methyl group), the eigenstates of that bin
+are all initial states at 0~K, as in the spectrum of
+\prog{anh\_assemble.py}.
+
 The intensities are those that \prog{anh\_assemble.py} puts in the
 thermal spectrum (anharmonic scheme, the default; the harmonic scheme is
 not supported): each eigenstate weighs as in the anharmonic energy bin it
