@@ -1222,6 +1222,7 @@ python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
+                                    [--overall-rotation]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
                                     [--mixed-jobs RESULT ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR --mixed-prepare MDIR
@@ -1270,7 +1271,26 @@ in \texttt{DIR}:
   the true classes are those of the whole molecule and the weights are
   approximate;
 \item \file{irotor.npz}, with the values on the grid and the Cartesian
-  displacements of the modes.
+  displacements of the modes;
+\item with \texttt{-{}-overall-rotation} (experimental), \file{rotorjfile}: how the
+  overall rotation couples to the rotor and to the other modes, for the
+  rotational constants of the states with a rotor level
+  \notes{Sec.~cl:rot:J}. Phase~1 does not read it yet. It holds, in
+  cm$^{-1}$, with the axes $a$, $b$, $c$ of the dipole numbered 1, 2, 3 and
+  the modes numbered as in \file{freqsfile}, the Fourier series (lines in
+  the format of \file{rotorfile}) of the rotational tensor
+  $R_{\tau\eta}(\theta)$ (\texttt{Rr}), of the coupling of the torsion to
+  the rotation $w_\tau(\theta)$ (\texttt{Wr}), of the Coriolis coupling of
+  each mode $v_{m\tau}(\theta)$ (\texttt{Vr}), of the derivatives of $w$ and
+  of the rotational tensor along each mode (\texttt{Wrm}, \texttt{Grm}), and
+  at $\theta = 0$ the derivatives of the Coriolis terms (\texttt{Ur}) and the
+  second derivatives of the rotational tensor (\texttt{Gr2}); its header
+  lists them. They come from the geometry alone: no further calculation is
+  needed, and \file{rotorfile} is the same with or without the option. It
+  takes about 2~minutes for a molecule of 27 atoms on 24 angles.
+  \texttt{-{}-rot-step} (default $10^{-3}$) is the step of the differences
+  along the modes, \texttt{-{}-thresh-rot} (default $10^{-10}$~cm$^{-1}$) the
+  smallest coefficient written.
 \end{itemize}
 The dipole components are along the principal axes $a$, $b$, $c$ of the
 first job. \texttt{-{}-rotor-frame} chooses the coordinates of the atoms
@@ -1289,7 +1309,12 @@ zero\textendash point energy along the path better.
 \item the largest coefficient of each of the last harmonics
   (convergence of the grid);
 \item the largest relaxation of the other modes predicted by one
-  Newton step.
+  Newton step;
+\item with \texttt{-{}-overall-rotation}, the agreement of the rotor terms
+  computed again from the same metric with those of \file{rotorfile}
+  (relative differences of $10^{-8}$ or less), the average rotational
+  constants $R_{aa}$, $R_{bb}$, $R_{cc}$ and the largest $w_\tau$ and
+  $v_{m\tau}$.
 \end{itemize}
 Above 0.2 the rigid path is not accurate enough
 \notes{Sec.~cl:rot:scan}. Then run \texttt{grid} again with the first
