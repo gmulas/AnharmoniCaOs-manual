@@ -111,7 +111,10 @@ of band, all listed in \file{leveldipoles}:
 \begin{itemize}
 \item \emph{torsional bands} $r\to s$, between two levels, from
   $\mu_0(\theta)$, at $\varepsilon_s-\varepsilon_r$: the far-infrared
-  spectrum of the torsion;
+  spectrum of the torsion. With \opt{rotormu2} (by default up to \opt{rotormu2max}~$=1000$ basis functions) their
+  dipole includes its constant part of second order, which comes from the
+  coupling of the torsion with all the other modes and lowers these bands
+  by several per cent;
 \item the \emph{fundamental of each other mode with the rotor in level
   $r$}: its dipole derivative and, through the second-order energies, its
   frequency depend on the level, so a populated torsional ladder splits a
@@ -405,8 +408,12 @@ in \notes{Sec.~cl:rot:limits}:
 \item the cubic and quartic constants of the other modes, their higher
   dipole derivatives and kinetic terms do not depend on $\theta$; the
   couplings with a torsion index do, through \opt{rotorfile};
-\item the second-order dipole terms of $\mu_0(\theta)$ are left out (about
-  0.5\,\% of the intensity in the test model);
+\item of the second-order dipole of the rotor only the constant part
+  between the levels is included (\opt{rotormu2}); the parts that depend
+  on the populations of the other modes are left out, so the torsional
+  bands from vibrationally excited states keep the dipole of the ground
+  state (on the 1-hydroxypyrene cation they would change by up to a few
+  per cent per quantum of some modes);
 \item second-order perturbation theory around the zero order, with the
   levels up to \opt{rotormax}; the couplings to the levels above it are
   only perturbative, which fails for the highest kept levels (their
