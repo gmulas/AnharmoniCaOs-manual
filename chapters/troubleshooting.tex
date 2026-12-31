@@ -41,6 +41,22 @@
   above \opt{rotormax} at almost the same energy, so it cannot be treated
   by perturbation theory, and it is dropped. Raise \opt{rotormax} so that
   both levels are kept and the coupling becomes a resonance.
+\item[\texttt{rotor: N first-order elements between M of the K kept levels and levels above rotormax pass the resonance rule \ldots}]
+  \experimental{} A term of first order (one quantum of another mode with
+  a change of level) couples a kept level with a level above
+  \opt{rotormax}, and is large compared with its energy mismatch: by the
+  rule of \opt{fermithres} it would be a resonance, but only the kept
+  levels can be resonant, so it is treated by perturbation theory with a
+  small denominator. The second-order terms of the levels involved can
+  then be much too large: in phase~2 a state can even fall below the
+  ground state. The warning lists the largest elements (mode, kept level,
+  the level above \opt{rotormax}, element, denominator) and the highest
+  partner level. Raise \opt{rotormax} above the partners and check that
+  the levels and bands you use do not change; when they do not, the
+  warning can be left. It is common for the highest kept levels, whose
+  partners lie just above \opt{rotormax}: keep the levels you use well
+  below it, by at least the frequency of the modes coupled most strongly
+  to the rotor.
 \item[\texttt{rotor: largest imaginary part of the rotor terms \ldots{} written as real}]
   (or \texttt{of the dipoles between the levels}) \experimental{} The
   terms are real in the basis of real levels; an imaginary part larger
