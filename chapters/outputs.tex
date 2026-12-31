@@ -172,7 +172,10 @@
   \opt{emissiondestinations}~=~1 (the default) the destinations below the
   states of the starting polyad are all queued, and a line
   \texttt{emissiondestinations:} gives how many targets were added for
-  them; those still missing are above the starting polyad. With
+  them, the energy up to which the states of the starting polyad were
+  taken (see \opt{emissiondestinations} in Chapter~\ref{ch:inputs}) and
+  how many states above it were left out; the destinations still missing
+  are above the starting polyad, or below those states. With
   \opt{verbosity} bit~1 a second line gives how many of all the polyads are
   closed, and how many of those band destinations fall in polyads that are
   not; this check takes about a third more time in phase~2a.
