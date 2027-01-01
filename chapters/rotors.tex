@@ -325,6 +325,69 @@ perturbation at $J=\opt{coriolisj}$ (\opt{coriolisthres}) are left out
 and listed as torsional Coriolis pairs. A high barrier gives the constants
 of the rigid conformer for the lowest level. Not yet with \opt{rotormodes}.
 
+\subsection*{Two wells with different force fields}\label{sec:rot-field}
+In the steps above the cubic and quartic constants of the other modes are
+those of the reference geometry at every angle. This is enough when the
+wells are equivalent, as for a methyl. With two inequivalent wells, as the
+cis and trans positions of an OH, the states of the other well then take
+the anharmonic field of the reference one: their bands can be shifted and
+their Fermi resonances be wrong, although the levels and the harmonic part
+are right. \opt{rotorfield} gives constants that depend on the angle
+\notes{Sec.~cl:rot:field2}.
+
+With the force fields of two minima, at $\theta=0$ and $\theta=\pi$, each
+constant becomes $\bar\Phi+2f_1\cos\theta$ with
+\[ \bar\Phi=\tfrac12\left[\Phi(0)+\Phi(\pi)\right],\qquad
+   f_1=\tfrac14\left[\Phi(0)-\Phi(\pi)\right]. \]
+Write $\bar\Phi$ in \file{phi3file} and \file{phi4file} and $f_1$ in the
+file of \opt{rotorfield}. For example, a cubic constant of modes 3, 7, 12
+that is 40~cm$^{-1}$ in one well and $-8$~cm$^{-1}$ in the other is
+\begin{lstlisting}
+3 7 12  16.0              # in phi3file
+phi3 1 3 7 12  1  12.0 0  # in rotorfield (without these comments)
+\end{lstlisting}
+and \file{inp} has \texttt{rotorfield = "rotorfield"}. More stationary
+points allow more harmonics. Three conditions:
+\begin{itemize}
+\item both force fields must be in the coordinates of the rotor: the modes
+  of \file{freqsfile}, with their order and signs, at the two angles. The
+  normal modes of the second minimum are not those modes, so its constants
+  cannot be copied as they are. No tool writes \opt{rotorfield} yet;
+\item \file{phi3file} and \file{phi4file} must be replaced together with
+  \opt{rotorfield}: the files of step~4 hold the constants of the
+  reference geometry, not the average;
+\item the kinetic terms (\file{g3file}, \file{g4file}) and the dipole
+  derivatives of second and third order stay the same at every angle.
+\end{itemize}
+Check in the log of phase~1
+\begin{itemize}
+\item \texttt{rotor: rotorfield \ldots{} harmonics}: how many were read;
+\item \texttt{rotor: rotorfield: in dumpedparams \ldots}: the couplings and
+  the quartic energies that depend on the level, and the resonances that
+  exist only because of \opt{rotorfield};
+\item the warning on the elements left out (Chapter~\ref{ch:trouble});
+\item \texttt{resonances from the field} together with the warning
+  \texttt{nonresonant cubic terms of the other modes are in the set}. Phase~1 decides the
+  resonances of the other modes on the average constants, so a Fermi
+  resonance that is strong in one well and weak in the other can be
+  missed: its average part is then treated by perturbation theory and
+  only the rest as a resonance. To avoid it, run phase~1 without the
+  rotor on the force field of each well and compare the three
+  \file{resonanceslist}. If a resonance of one well is missing, write
+  \texttt{on} in its line of \file{resonancecandidates}, name that file in
+  \opt{resonanceoverrides} (Chapter~\ref{ch:tut-review}) and run phase~1
+  again. On a model of four modes with a high barrier this brought the
+  levels of each well from 1.3 and 0.24~cm$^{-1}$ to within
+  0.02~cm$^{-1}$ of an ordinary run with the force field of that well and
+  the same resonances.
+\end{itemize}
+A level localised in one well then has the force field of that well; a
+level above the barrier has a mixture of the two. Phases~2a and 2b need no
+other option. Choose the starting states with the default energies of
+\prog{anh\_sample.py}: \texttt{-{}-energy dunham} uses
+\file{leveldunham}, which does not hold the quartic energies that depend
+on the level.
+
 \subsection*{6. Starting states, phases 2a and 2b}
 With \opt{rotorlevelmodes}~$=1$, \file{dumpedparams} has the other modes
 followed by the kept levels, and \file{levelmodes} gives the map. Every
@@ -465,9 +528,12 @@ in \notes{Sec.~cl:rot:limits}:
   in \file{vibrotparams}, the terms with one
   quantum of another mode and a change of level, and those of four
   operators, are left out (the log gives the largest);
-\item the cubic and quartic constants of the other modes, their higher
-  dipole derivatives and kinetic terms do not depend on $\theta$; the
-  couplings with a torsion index do, through \opt{rotorfile};
+\item the cubic and quartic constants of the other modes depend on
+  $\theta$ only with \opt{rotorfield}, and then the terms of three or more
+  operators of the other modes with a change of level are left out unless
+  \opt{rotorfield3}~$=1$; their
+  higher dipole derivatives and kinetic terms never depend on $\theta$.
+  The couplings with a torsion index do, through \opt{rotorfile};
 \item of the second-order dipole of the rotor only the constant part
   between the levels is included (\opt{rotormu2}); the parts that depend
   on the populations of the other modes are left out, so the torsional

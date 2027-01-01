@@ -157,6 +157,21 @@ rescandthres = thres/20  # an expression
   with $f_{-n}=\bar f_n$ (the functions are real; for $n=0$ \texttt{im}
   must be 0). Missing coefficients are zero. Lines starting with
   \texttt{\#} are comments.
+\item[\opt{rotorfield}] \experimental{} Read only with \opt{rotor}~$=1$:
+  how the cubic and quartic constants of the other modes depend on the
+  angle \notes{Sec.~cl:rot:field2}. Lines \texttt{phi3 1 i j k n re im} and
+  \texttt{phi4 1 i j k l n re im}, with the syntax of \opt{rotorfile}:
+  \texttt{1} is the rotor, \texttt{i}\ldots\texttt{l} are modes of
+  \file{freqsfile} in any order, $n\ge1$ is the harmonic and \texttt{re},
+  \texttt{im} the coefficient $f_n$ (cm$^{-1}$), so that
+  \[ \Phi(\theta)=\bar\Phi+\sum_{n\ge1}2\left[\mathrm{Re}f_n\cos n\theta-\mathrm{Im}f_n\sin n\theta\right]. \]
+  The constant part $\bar\Phi$ is the value of \file{phi3file} or
+  \file{phi4file}, which must then hold the average over the series and
+  not the constants of one minimum; $n=0$ is refused. Constants that are
+  missing do not depend on the angle. Modes of \opt{rotormodes} are
+  refused. If a line is repeated, in any order of the indices, the last
+  one counts, with a warning. Lines starting with \texttt{\#} are
+  comments.
 \item[\opt{rotorspinfile}] \experimental{} The nuclear-spin weights of
   the levels of the internal rotor, written by \prog{anh\_irotor.py
   collect} (file \file{rotorspin}, Section~\ref{sec:run-irotor}). A line
@@ -257,6 +272,8 @@ the same as without the rotor; with \opt{rotorlevelmodes}~$=1$
 \begin{description}
 \optentry{rotor}{0}{1}{\experimental{} 1: read \opt{rotorfile}, write the zero-order levels of the internal rotor in \file{rotorlevels} and the terms of the effective Hamiltonian that act on it in \file{rotorparams} (Chapter~\ref{ch:outputs}) \notes{Secs.~cl:rot:zero, cl:rot:second}. Nothing else changes. With \opt{curvilinear}~$=1$ the kinetic terms of \file{g3file} and \file{g4file} enter the rotor terms wherever the cubic and quartic constants do (\prog{anh\_irotor.py field} writes them in the coordinates of the rotor, Section~\ref{sec:run-irotor}); without it a field in curvilinear coordinates loses its kinetic part. It cannot be combined with \opt{shiftgeometry}.}
 \optentry{rotorfile}{"rotorfile"}{1}{\experimental{} With \opt{rotor}~$=1$: the Fourier coefficients of the rotor (Section~\ref{sec:files-in}).}
+\optentry{rotorfield}{""}{1}{\experimental{} With \opt{rotor}~$=1$: the file of the cubic and quartic constants that depend on the angle of the rotor (Section~\ref{sec:files-in}; when to use it, Section~\ref{sec:rot-field}). The energies and the couplings of the other modes then depend on the occupied level: in \file{rotorparams} (lines \texttt{f3}, \texttt{f4}) and, with \opt{rotorlevelmodes}~$=1$, in \file{dumpedparams}, which phases~2a and 2b use. Terms of three or more operators of the other modes that also change the level are left out, except between levels closer than \opt{rotordegen} (see \opt{rotorfield3}). Not with \opt{rotorlattice}~$=1$ nor \opt{shiftgeometry}. Empty: the constants do not depend on the angle.}
+\optentry{rotorfield3}{0}{1}{\experimental{} With \opt{rotorfield}: 1 keeps also the terms of three or four operators of the other modes that change the level, and those of six operators \notes{Sec.~cl:rot:field2}; those below $10^{-6}$~cm$^{-1}$ are dropped. Phase~2a adds them to the matrices of the polyads, but they do not make the polyads grow: runs with 0 and 1 have the same states, and the difference of their spectra is the effect of these terms within the polyads. The log of phase~2a gives the number of couplings to states outside each polyad, which are left out, and the largest. It makes \file{rotorparams} and \file{dumpedparams} much larger (47 and 17~MB with 74 modes and 4 levels). 0: leave them out, with a warning.}
 \optentry{rotorbasis}{30}{1}{\experimental{} The rotor basis $e^{im\theta}$, $|m|\le\opt{rotorbasis}$. 30 is ample for a methyl ($Bm^2\approx5000$~cm$^{-1}$); check that the levels of interest do not change with it.}
 \optentry{rotormax}{1000.}{1}{\experimental{} The highest zero-order level kept, in cm$^{-1}$ above the lowest one; it must cover the energies of interest, with a margin: a kept level coupled through one quantum of another mode to a level above \opt{rotormax} cannot have that coupling resonant, and phase~1 warns when such a coupling passes the rule of \opt{fermithres} (see the troubleshooting chapter). If it falls between levels closer than \opt{rotordegen}, the whole group is kept, and the log says so.}
 \optentry{rotormodes}{""}{1}{\experimental{} The modes (numbers of \file{freqsfile}, at most four, increasing, e.g.\ \texttt{"1 3"}) treated exactly together with the rotor in the zero order \notes{Sec.~cl:rot:softzero}: soft modes strongly coupled to the torsion, as the 82~cm$^{-1}$ mode of 9\textendash methylanthracene. Their couplings to the rotor and their own cubic and quartic constants are included. Default: none.}
