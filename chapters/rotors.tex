@@ -339,8 +339,15 @@ writes the weighted counts of states that \prog{anh\_assemble.py} uses.
 The rest is as for any molecule: \prog{anh\_jobs.py} prepares the jobs,
 phases~2a and 2b run them, \prog{anh\_assemble.py} gives the thermal or
 microcanonical spectrum (Sections~\ref{sec:run-jobs},
-\ref{sec:run-assemble}). Phase~2b refuses \opt{rotconsthist},
-\opt{rotconsthist2} and \opt{rotstates} with the levels as modes.
+\ref{sec:run-assemble}). With \opt{vibrot}~$=1$ in phase~1 (step~5),
+\opt{rotconsthist}, \opt{rotconsthist2} and \opt{rotstates} work as for
+any molecule, the torsional bands included. Degenerate levels (the $E$
+pairs of a methyl) give pairs of degenerate states, often in two polyads
+equivalent by symmetry: the constants of each state of a pair depend on
+the choice of its eigenvectors, and \opt{rotwindow} joins the two
+polyads, so \file{hist\_rot2} can differ between the paths of phase~2b
+(by $4\times10^{-4}$ of its largest bin on a test model); set
+\opt{rotwindow}~$=0$ to compare them.
 
 \section{Reading the results}\label{sec:rot-read}
 
@@ -416,9 +423,10 @@ in \notes{Sec.~cl:rot:limits}:
 \item one rotor per molecule; no NH$_2$; no top on a bond in a ring;
 \item the coupling of the internal rotation with the overall rotation is
   included in phase~1 only (\opt{vibrot}~$=1$, \opt{rotorjfile}: the
-  rotational constants of the states, without \opt{rotormodes}); the
-  histograms of the rotational constants of phase~2b cannot be combined
-  with the levels as modes yet; in \file{vibrotparams}, the terms with one
+  rotational constants of the states, without \opt{rotormodes}), and
+  through them in the histograms of phase~2b; degenerate levels are not
+  treated by degenerate perturbation theory (the $E$ pairs of a methyl);
+  in \file{vibrotparams}, the terms with one
   quantum of another mode and a change of level, and those of four
   operators, are left out (the log gives the largest);
 \item the cubic and quartic constants of the other modes, their higher
