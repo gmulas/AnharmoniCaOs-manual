@@ -96,8 +96,10 @@
   \opt{rotorlevelmodes}~$=1$: the deperturbed Dunham expansion of the
   modes of \file{levelmodes}, in the format of \file{dunhamparams}
   (the levels are modes with occupation 0 or 1); it gives the diagonal
-  energies that phases~2a and 2b use for these modes, except, with
-  \opt{rotorfield}, the quartic energies that depend on the level.
+  energies that phases~2a and 2b use for these modes. With
+  \opt{rotorfield} the lines \texttt{y i j L value} are the quartic
+  energies that depend on the level: for the occupied level $L$ add
+  $y_{ij}n_in_j$ for $i<j$ and $y_{ii}n_i(n_i-1)$.
   \prog{anh\_sample.py -{}-levels -{}-energy dunham} reads it.
 \item[\file{leveldipoles}] \experimental{} With \opt{rotor}~$=1$ and
   \opt{rotorlevelmodes}~$=1$: the dipole between the rotor levels and the

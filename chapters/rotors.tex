@@ -383,10 +383,9 @@ Check in the log of phase~1
 \end{itemize}
 A level localised in one well then has the force field of that well; a
 level above the barrier has a mixture of the two. Phases~2a and 2b need no
-other option. Choose the starting states with the default energies of
-\prog{anh\_sample.py}: \texttt{-{}-energy dunham} uses
-\file{leveldunham}, which does not hold the quartic energies that depend
-on the level.
+other option. \prog{anh\_sample.py} with \texttt{-{}-energy dunham} uses,
+for each level, the quartic energies of that level (from
+\file{leveldunham}).
 
 \subsection*{6. Starting states, phases 2a and 2b}
 With \opt{rotorlevelmodes}~$=1$, \file{dumpedparams} has the other modes
