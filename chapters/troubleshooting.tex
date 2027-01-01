@@ -39,10 +39,11 @@
 \item[\texttt{rotor: rotorfield: N resonant elements of degree 3 and 4 with a change of level \ldots{} are left out}]
   \experimental{} With \opt{rotorfield}, couplings that change the level of
   the rotor together with three or four quanta of the other modes are not
-  in the effective Hamiltonian. The warning gives the largest one. Compare
-  it with the accuracy you need: if it is well below that, leave it. If it
-  is not, the states of levels near or above the barrier, which have
-  amplitude in both wells, are the least reliable.
+  in the effective Hamiltonian. The warning counts only those of first
+  order; those of second order can be larger. To see what they are worth,
+  repeat the run with \opt{rotorfield3}~$=1$ and compare the spectra. The
+  states of levels near or above the barrier, which have amplitude in both
+  wells, are the most sensitive.
 \item[\texttt{rotor: rotorfield: leveldunham \ldots{} leaves out the quartic energies that depend on the level}]
   \experimental{} Only \prog{anh\_sample.py -{}-energy dunham} is affected:
   with \opt{rotorfield} use its default energies. Phases~2a and 2b have
