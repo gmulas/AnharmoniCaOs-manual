@@ -413,8 +413,44 @@ compared with experiment:
 \item the band positions and their shift with temperature;
 \item the integrated intensities.
 \end{itemize}
-Rotational contours of the torsional bands are not computed ($J=0$,
-Section~\ref{sec:rot-limits}).
+With \opt{vibrot}~$=1$ and \opt{rotorjfile} (steps 3 and~5), the
+rotational contours of all these bands, the torsional ones included, come
+from \opt{rotconsthist} through \prog{anh\_assemble.py
+-{}-rotcontour} (Section~\ref{sec:run-assemble}), to first order in the
+change of the constants; the torsional Coriolis pairs of the log are left
+out (Section~\ref{sec:rot-limits}).
+
+\paragraph{Rotational constants.} With \opt{vibrot}~$=1$,
+\file{vibrotparams} gives the constants of each level as
+\texttt{alpha} of its level mode, and \texttt{gamma} says how the
+constants of the other modes change with the level
+(Chapter~\ref{ch:outputs}). \opt{rotstates} gives the constants of the
+eigenstates of phase~2b. Compare $B_0$ of the ground state with other
+calculations, not \texttt{Be}: for a rotor, \texttt{Be} is $R_{\tau\tau}$
+at $\theta=0$, which still contains the internal angular momentum that the
+second order in $w_\tau$ then takes out. On the 1\textendash hydroxypyrene
+cation (the OH rotor of the path through the minima, the field of the
+mixed jobs, four levels up to 1000~cm$^{-1}$, one starting state, the
+ground state), the results are the following, and they are the same with
+\opt{rotormax}~$=1800$:
+\begin{itemize}
+\item $B_0=0.030475$, $0.014943$ and $0.010034$~cm$^{-1}$, within
+  $1.2\times10^{-5}$~cm$^{-1}$ of the same force field with the torsion
+  treated as a normal mode ($0.030487$, $0.014949$, $0.010034$);
+\item the strongest bands change the constants by at most
+  $2.4\times10^{-5}$~cm$^{-1}$, and the torsional fundamental
+  (456~cm$^{-1}$) by less than $2\times10^{-6}$. With the torsion
+  treated as a normal mode those changes differ in size and sign;
+\item the largest change in \file{vibrotparams} is that of the lowest
+  level of the other well (828~cm$^{-1}$): $-2.4\times10^{-4}$~cm$^{-1}$
+  on $B$. That level belongs to the other conformer;
+\item at a rotational temperature of 10~K the centre of no band with more
+  than 5~km/mol moves by more than 0.006~cm$^{-1}$;
+\item every other file of phases~1, 2a and 2b is the same as without
+  \opt{vibrot}, and phase~2b with \opt{rotconsthist}~$=1$,
+  \opt{rotconsthist2}~$=1$ and \opt{rotstates}~$=1$ took 397~s instead
+  of 172~s (four processes).
+\end{itemize}
 
 \section{What the method leaves out}\label{sec:rot-limits}
 The approximations of the implementation, discussed with their justification
