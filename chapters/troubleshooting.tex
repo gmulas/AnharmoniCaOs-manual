@@ -36,6 +36,17 @@
   \file{resonanceslist} with the \texttt{set} lines of \file{rotorparams},
   and consider lowering \opt{fermithres} so that those terms become
   resonant \notes{Sec.~cl:rot:set}.
+\item[\texttt{rotor: rotorfield: N resonant elements of degree 3 and 4 with a change of level \ldots{} are left out}]
+  \experimental{} With \opt{rotorfield}, couplings that change the level of
+  the rotor together with three or four quanta of the other modes are not
+  in the effective Hamiltonian. The warning gives the largest one. Compare
+  it with the accuracy you need: if it is well below that, leave it. If it
+  is not, the states of levels near or above the barrier, which have
+  amplitude in both wells, are the least reliable.
+\item[\texttt{rotor: rotorfield: leveldunham \ldots{} leaves out the quartic energies that depend on the level}]
+  \experimental{} Only \prog{anh\_sample.py -{}-energy dunham} is affected:
+  with \opt{rotorfield} use its default energies. Phases~2a and 2b have
+  those terms.
 \item[\texttt{rotor: N elements of X\_m left out with a vanishing denominator between levels above rotormax; raise rotormax}]
   \experimental{} A second-order term couples a kept level with a level
   above \opt{rotormax} at almost the same energy, so it cannot be treated
