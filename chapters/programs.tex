@@ -1222,7 +1222,7 @@ python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
-                                    [--overall-rotation]
+                                    [--overall-rotation [--rotation-axes frame|wells]]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
                                     [--mixed-jobs RESULT ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR --mixed-prepare MDIR
@@ -1291,7 +1291,16 @@ in \texttt{DIR}:
   takes about 2~minutes for a molecule of 27 atoms on 24 angles.
   \texttt{-{}-rot-step} (default $10^{-3}$) is the step of the differences
   along the modes, \texttt{-{}-thresh-rot} (default $10^{-10}$~cm$^{-1}$) the
-  smallest coefficient written.
+  smallest coefficient written. \texttt{-{}-rotation-axes} chooses the axes
+  of the overall rotation: \texttt{frame} (the default) keeps them on the
+  rest of the molecule, \texttt{wells} also turns them slightly with
+  $\theta$, so that the torsion carries no angular momentum
+  ($w_\tau=0$) at the minima of the potential. The exact constants do not
+  depend on this choice, but those of second order do, and \texttt{wells}
+  is the more accurate (Section~\ref{sec:rot-read}). Use it in particular
+  when the wells are not equivalent, as for an OH. The dipole keeps the
+  axes of \texttt{frame}; the largest angle between the two is in the log
+  and in the header (0.006~rad on the 1\textendash hydroxypyrene cation).
 \end{itemize}
 The dipole components are along the principal axes $a$, $b$, $c$ of the
 first job. \texttt{-{}-rotor-frame} chooses the coordinates of the atoms
@@ -1315,7 +1324,8 @@ zero\textendash point energy along the path better.
   computed again from the same metric with those of \file{rotorfile}
   (relative differences of $10^{-8}$ or less), the average rotational
   constants $R_{aa}$, $R_{bb}$, $R_{cc}$ and the largest $w_\tau$ and
-  $v_{m\tau}$.
+  $v_{m\tau}$; with \texttt{-{}-rotation-axes wells}, the angles of the
+  wells and the largest turn of the axes.
 \end{itemize}
 Above 0.2 the rigid path is not accurate enough
 \notes{Sec.~cl:rot:scan}. Then run \texttt{grid} again with the first

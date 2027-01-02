@@ -314,8 +314,8 @@ phase~1, which takes seconds to minutes:
 \end{description}
 
 For the rotational constants of the states, run \prog{anh\_irotor.py
-collect} with \texttt{-{}-overall-rotation} in step~3, which writes
-\file{rotorjfile}, and add \texttt{vibrot = 1}: phase~1 then writes
+collect} with \texttt{-{}-overall-rotation -{}-rotation-axes wells} in
+step~3, which writes \file{rotorjfile}, and add \texttt{vibrot = 1}: phase~1 then writes
 \file{vibrotparams} over the modes of \file{dumpedparams}
 (Chapter~\ref{ch:outputs}) \notes{Sec.~cl:rot:J}. The constant of a level
 includes the effect of the internal angular momentum through the second
@@ -488,30 +488,42 @@ out (Section~\ref{sec:rot-limits}).
 constants of the other modes change with the level
 (Chapter~\ref{ch:outputs}). \opt{rotstates} gives the constants of the
 eigenstates of phase~2b. Compare $B_0$ of the ground state with other
-calculations, not \texttt{Be}: for a rotor, \texttt{Be} is $R_{\tau\tau}$
-at $\theta=0$, which still contains the internal angular momentum that the
-second order in $w_\tau$ then takes out. On the 1\textendash hydroxypyrene
-cation (the OH rotor of the path through the minima, the field of the
-mixed jobs, four levels up to 1000~cm$^{-1}$, one starting state, the
-ground state), the results are the following, and they are the same with
-\opt{rotormax}~$=1800$:
+calculations. \texttt{Be} is $R_{\tau\tau}$ at $\theta=0$. With
+\texttt{-{}-rotation-axes wells} it is that of the rigid molecule; with
+\texttt{frame} it still contains the internal angular momentum that the
+second order in $w_\tau$ then takes out.
+
+Use \texttt{wells} when the wells are not equivalent. With \texttt{frame}
+the second order leaves a part of that angular momentum in the constants
+\notes{Sec.~cl:rot:J}, and the error is large where the path turns
+quickly. On the 1\textendash hydroxypyrene cation the rotor model can be
+compared, in each well, with an ordinary force field of that minimum (the
+torsion as a normal mode). The differences of $B_0$, in
+$10^{-6}$~cm$^{-1}$, are:
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+Well & \texttt{-{}-rotation-axes} & $A$ & $B$ & $C$\\
+\hline
+$0^\circ$ & \texttt{frame} & $-12$ & $-6.5$ & $-0.1$\\
+ & \texttt{wells} & $0.03$ & $-0.09$ & $-0.04$\\
+$180^\circ$ & \texttt{frame} & $-60$ & $-167$ & $-2.6$\\
+ & \texttt{wells} & $-6.6$ & $3.3$ & $0.4$\\
+\hline
+\end{tabular}
+\end{center}
+The other results for this molecule with \texttt{wells} (the OH rotor of
+the path through the minima, the field of the mixed jobs, four levels up
+to 1000~cm$^{-1}$, one starting state, the ground state) are:
 \begin{itemize}
-\item $B_0=0.030475$, $0.014943$ and $0.010034$~cm$^{-1}$, within
-  $1.2\times10^{-5}$~cm$^{-1}$ of the same force field with the torsion
-  treated as a normal mode ($0.030487$, $0.014949$, $0.010034$);
+\item $B_0=0.030487$, $0.014949$ and $0.010034$~cm$^{-1}$;
 \item the strongest bands change the constants by at most
   $2.4\times10^{-5}$~cm$^{-1}$, and the torsional fundamental
-  (456~cm$^{-1}$) by less than $2\times10^{-6}$. With the torsion
-  treated as a normal mode those changes differ in size and sign;
-\item the largest change in \file{vibrotparams} is that of the lowest
-  level of the other well (828~cm$^{-1}$, the other conformer):
-  $-2.4\times10^{-4}$~cm$^{-1}$ on $B$. It is not reliable: a separate
-  force field at each of the two minima, with the torsion as a normal
-  mode, gives $-8.1\times10^{-5}$~cm$^{-1}$, close to the difference of
-  the two equilibrium geometries ($-8.3\times10^{-5}$). The change of
-  $B$ with one quantum of the OH stretch in that level, which comes from
-  \texttt{gamma}, is wrong too ($-1.7\times10^{-4}$~cm$^{-1}$, against
-  $-2.1\times10^{-6}$ from the force field of that minimum). See Section~\ref{sec:rot-limits};
+  (456~cm$^{-1}$) by less than $8\times10^{-6}$. With the torsion
+  treated as a normal mode the changes of the torsional fundamental differ in size and sign;
+\item the lowest level of the other well (828~cm$^{-1}$, the other
+  conformer) has $B$ smaller by $7.8\times10^{-5}$~cm$^{-1}$; the two
+  separate force fields give $8.1\times10^{-5}$;
 \item at a rotational temperature of 10~K the centre of no band with more
   than 5~km/mol moves by more than 0.006~cm$^{-1}$;
 \item every other file of phases~1, 2a and 2b is the same as without
@@ -539,13 +551,13 @@ in \notes{Sec.~cl:rot:limits}:
   \opt{rotorfield3}~$=1$; their
   higher dipole derivatives and kinetic terms never depend on $\theta$.
   The couplings with a torsion index do, through \opt{rotorfile};
-\item with two inequivalent wells, the rotational constants of the levels
-  in the well far from the reference geometry, and the \texttt{gamma} of
-  the other modes with those levels, are not reliable (the
-  1-hydroxypyrene cation in Section~\ref{sec:rot-read}, without
-  \opt{rotorfield}; not tested with it). For that conformer, compute a
-  force field at its own minimum and run \opt{vibrot}~$=1$ on it with the
-  torsion as a normal mode;
+\item the rotational constants of second order depend on the axes of the
+  overall rotation. With inequivalent wells the default of \prog{anh\_irotor.py
+  collect} (\texttt{-{}-rotation-axes frame}) gives wrong constants in the
+  well where the path turns quickly (by 1\,\% on the 1-hydroxypyrene
+  cation): use \texttt{wells}. About $7\times10^{-6}$~cm$^{-1}$ is then left
+  in that well (Section~\ref{sec:rot-read}), and a cubic field that depends
+  on the angle (\opt{rotorfield}) does not remove it;
 \item of the second-order dipole of the rotor only the constant part
   between the levels is included (\opt{rotormu2}); the parts that depend
   on the populations of the other modes are left out, so the torsional
