@@ -339,8 +339,26 @@ With the force fields of two minima, at $\theta=0$ and $\theta=\pi$, each
 constant becomes $\bar\Phi+2f_1\cos\theta$ with
 \[ \bar\Phi=\tfrac12\left[\Phi(0)+\Phi(\pi)\right],\qquad
    f_1=\tfrac14\left[\Phi(0)-\Phi(\pi)\right]. \]
-Write $\bar\Phi$ in \file{phi3file} and \file{phi4file} and $f_1$ in the
-file of \opt{rotorfield}. For example, a cubic constant of modes 3, 7, 12
+\prog{anh\_irotor.py} writes them (Section~\ref{sec:run-irotor}), from the
+jobs of an \prog{anh\_fd.py} run at each minimum, here \file{fd} and
+\file{fd180}, and one rotor \file{rot1} whose path passes through both
+minima (\texttt{grid -{}-minima}):
+\begin{lstlisting}
+python3 CODEDIR/tools/anh_irotor.py field fd rot1 --out field0
+python3 CODEDIR/tools/anh_irotor.py field fd180 rot1 --at 180 --out field180
+python3 CODEDIR/tools/anh_irotor.py combine field0 field180 --rotor rot1 --out both
+\end{lstlisting}
+Check in the output of the second command that the Hessian agrees with the
+grid at 180$^\circ$ (well below 1~cm$^{-1}$ with the same method), and
+which modes are mixed: at the second minimum they are usually many. Their
+quartic constants need the jobs of \texttt{-{}-mixed-prepare}, also with
+\texttt{-{}-at 180}; without these jobs give \texttt{-{}-cubic-only} to
+\texttt{combine}, which keeps the quartic constants of \file{field0} at
+every angle. Run phase~1 with the files of \file{both} and with \file{rotorfile} (and
+\file{rotorspin}, \file{rotorjfile} if used) of \file{rot1}.
+
+In the files $\bar\Phi$ is in \file{phi3file} and \file{phi4file} and $f_1$
+in \file{rotorfield}. For example, a cubic constant of modes 3, 7, 12
 that is 40~cm$^{-1}$ in one well and $-8$~cm$^{-1}$ in the other is
 \begin{lstlisting}
 3 7 12  16.0              # in phi3file
@@ -352,7 +370,7 @@ points allow more harmonics. Three conditions:
 \item both force fields must be in the coordinates of the rotor: the modes
   of \file{freqsfile}, with their order and signs, at the two angles. The
   normal modes of the second minimum are not those modes, so its constants
-  cannot be copied as they are. No tool writes \opt{rotorfield} yet;
+  cannot be copied as they are: \texttt{field -{}-at} converts them;
 \item \file{phi3file} and \file{phi4file} must be replaced together with
   \opt{rotorfield}: the files of step~4 hold the constants of the
   reference geometry, not the average;

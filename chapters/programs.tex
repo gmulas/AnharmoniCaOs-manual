@@ -1223,10 +1223,12 @@ python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
                                     [--overall-rotation [--rotation-axes frame|wells]]
-python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR]
+python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR] [--at ANGLE]
                                     [--mixed-jobs RESULT ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR --mixed-prepare MDIR
-                                    [--mixed-modes LIST] [--mixed-step H]
+                                    [--mixed-modes LIST] [--mixed-step H] [--at ANGLE]
+python3 CODEDIR/tools/anh_irotor.py combine FIELDDIR FIELDDIR ... --rotor DIR --out OUTDIR
+                                    [--cubic-only] [--harmonics N]
 \end{lstlisting}
 \texttt{grid} first makes the reference geometry \texttt{REF} (an
 \texttt{.xyz} file in \AA{}ngstr\"om, or a result file read by
@@ -1437,6 +1439,27 @@ methyl the constants are averaged over the three equivalent minima
 \texttt{-{}-no-average} keeps the minimum of the jobs). The file
 \file{field.npz} holds the derivatives before and after these steps.
 
+\texttt{field -{}-at ANGLE} gives the constants at another minimum of the
+path, for instance at 180$^\circ$ for the second planar position of an OH:
+\texttt{JOBSDIR} is then an \prog{anh\_fd.py} run at that minimum, which
+should be one of the jobs of \texttt{grid -{}-minima}, and the comparison with the
+grid is made at that angle. Give \texttt{-{}-out}, or the files replace
+those of $\theta=0$. Jobs more than 20$^\circ$ from the angle are refused.
+
+\texttt{combine} turns the fields of two or more minima into constants
+that depend on the angle \notes{Sec.~cl:rot:field2}: \file{phi3file} and
+\file{phi4file} with the constant part and \file{rotorfield} with the
+harmonics, for \opt{rotorfield}; when to use it is in
+Section~\ref{sec:rot-field}. It takes the lowest harmonics that the angles
+determine (only multiples of 3 for a threefold top, and $\cos\theta$ alone
+for minima at 0 and 180$^\circ$) and prints them with the condition number
+of the fit; angles too close to each other do not add a harmonic. A field off the
+plane of symmetry also gives its mirror image at $-\theta$. The constants
+that change most are listed; with three or more fields the terminal also
+tells how well the others predict each one. The other files (\file{dmu2file},
+\file{dmu3file}, \file{g3file}, \file{g4file}) are those of the first
+field, at every angle.
+
 \paragraph{Other options.}
 \begin{description}
 \item[\texttt{grid}] \texttt{-{}-step D} the spacing of the angles in
@@ -1469,6 +1492,12 @@ methyl the constants are averaged over the three equivalent minima
   to the step (default $10^{-4}$); \texttt{-{}-npz-max N} the quartic
   tensors go into \file{field.npz} only up to \texttt{N} coordinates
   (default 40), since they grow as $N^4$.
+\item[\texttt{combine}] \texttt{-{}-cubic-only} only the cubic constants
+  depend on the angle, and \file{phi4file} is that of the first field: for
+  a minimum whose mixed modes have no \texttt{-{}-mixed-jobs};
+  \texttt{-{}-harmonics N} the highest harmonic; \texttt{-{}-phinoisethres}
+  the smallest constant, or amplitude of a harmonic, written (default
+  $10^{-2}$~cm$^{-1}$).
 \end{description}
 
 \section{\prog{anh\_symm.py}}\label{sec:run-symm}
