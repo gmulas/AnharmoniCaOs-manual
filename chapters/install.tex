@@ -121,6 +121,8 @@ chapter.
   2a and 2b. 64-bit indices are needed only for very large polyads
   (section~\ref{sec:intsize}).
 \item ScaLAPACK for the distributed diagonalisation, and ELPA, which is needed to build phase 2b and is the fastest eigensolver in the tests (\opt{eigensolver}~=~3, Chapter~\ref{ch:tut-pyrene}). ELPA must link the same 64-bit BLAS, LAPACK and ScaLAPACK as the code: check with \texttt{ldd libelpa.so} that no 32-bit library (such as \texttt{libscalapack-openmpi} or \texttt{libopenblas} without the 64) comes in.
+\item MAGMA, optional: a GPU eigensolver for the internal rotor of phase~1
+  (\opt{rotoreigensolver}~$=1$, Section~\ref{sec:magma}).
 \item PARI/GP, for the optional search of hidden resonances
   (\opt{diophantineiter}).
 \item The \texttt{oct\_parser} library, which reads the input file. It is
@@ -273,6 +275,40 @@ shows whether the process uses it.
   with \opt{eigensolver}~=~2 (\texttt{pdsyevx}): the spectra must agree
   to rounding.
 \end{itemize}
+
+\section{MAGMA for the internal rotor (optional)}\label{sec:magma}
+
+Phase~1 with an internal rotor (\opt{rotor}~$=1$) diagonalises one dense
+matrix, over the whole basis of the rotor and of the modes of
+\opt{rotormodes}. With \opt{rotoreigensolver}~$=1$ it does so on a GPU, with
+the library MAGMA. Ask for it when building:
+\begin{verbatim}
+./configure --with-magma=PREFIX ...
+\end{verbatim}
+\flag{--with-magma} alone looks in the default paths, and
+\texttt{MAGMA\_CFLAGS} and \texttt{MAGMA\_LIBS} give the flags directly.
+Without any of them the program is built without MAGMA, even if it is
+installed. Only phase~1 is linked to it.
+
+\begin{itemize}
+\item The integers of MAGMA must have the size of those of the BLAS and
+  LAPACK of the code (Section~\ref{sec:intsize}); \prog{configure} checks it
+  and stops if they differ. The MAGMA packages of Linux distributions
+  usually have 32-bit integers.
+\item The libraries that \texttt{libmagma.so} needs (CUDA, and the BLAS it
+  was built with) must be found when \prog{configure}, \prog{make} and the
+  program run: check with \texttt{ldd}, and load their modules or set
+  \texttt{LD\_LIBRARY\_PATH} if some are missing.
+\item One GPU is used. Choose it with \texttt{CUDA\_VISIBLE\_DEVICES}.
+\end{itemize}
+
+\paragraph{When it helps.} On a laptop with a GeForce GTX 1650 Ti, the
+diagonalisation alone took, with MAGMA and with LAPACK on 4 threads,
+0.25 and 0.08~s for a basis of 1000 functions, 1.9 and 2.6~s for 3000,
+7.9 and 14.2~s for 5000. Below about 2000 functions LAPACK is faster. At
+5000 the rest of phase~1 takes some minutes on the same machine, so the
+gain on the whole run is small: MAGMA is worth it for larger bases, or
+with a GPU that is fast in double precision.
 
 \section{Python packages for the tools}\label{sec:python}
 
