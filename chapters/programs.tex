@@ -1222,7 +1222,7 @@ python3 CODEDIR/tools/anh_irotor.py grid REF OUTDIR [--template FILE --ext .gjf]
 python3 CODEDIR/tools/anh_irotor.py collect JOB0.fchk JOB1.fchk ... --out DIR
                                     [--rotor-frame top|frame|auto]
                                     [--relaxed-slope [TOL]] [--nuclear-spin ATOM=I ...]
-                                    [--overall-rotation [--rotation-axes frame|wells]]
+                                    [--overall-rotation [--rotation-axes wells|frame]]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR [--out OUTDIR] [--at ANGLE]
                                     [--mixed-jobs RESULT ...]
 python3 CODEDIR/tools/anh_irotor.py field JOBSDIR DIR --mixed-prepare MDIR
@@ -1294,13 +1294,14 @@ in \texttt{DIR}:
   \texttt{-{}-rot-step} (default $10^{-3}$) is the step of the differences
   along the modes, \texttt{-{}-thresh-rot} (default $10^{-10}$~cm$^{-1}$) the
   smallest coefficient written. \texttt{-{}-rotation-axes} chooses the axes
-  of the overall rotation: \texttt{frame} (the default) keeps them on the
-  rest of the molecule, \texttt{wells} also turns them slightly with
-  $\theta$, so that the torsion carries no angular momentum
-  ($w_\tau=0$) at the minima of the potential. The exact constants do not
+  of the overall rotation: \texttt{wells} (the default) turns them slightly
+  with $\theta$, so that the torsion carries no angular momentum
+  ($w_\tau=0$) at the minima of the potential; \texttt{frame} keeps them on
+  the rest of the molecule. The exact constants do not
   depend on this choice, but those of second order do, and \texttt{wells}
-  is the more accurate (Section~\ref{sec:rot-read}). Use it in particular
-  when the wells are not equivalent, as for an OH. The dipole keeps the
+  is the more accurate (Section~\ref{sec:rot-read}), in particular
+  when the wells are not equivalent, as for an OH. Use \texttt{frame} only to
+  repeat a \file{rotorjfile} made before this option existed. The dipole keeps the
   axes of \texttt{frame}; the largest angle between the two is in the log
   and in the header (0.006~rad on the 1\textendash hydroxypyrene cation).
 \end{itemize}
