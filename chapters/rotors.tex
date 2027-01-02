@@ -504,8 +504,14 @@ ground state), the results are the following, and they are the same with
   (456~cm$^{-1}$) by less than $2\times10^{-6}$. With the torsion
   treated as a normal mode those changes differ in size and sign;
 \item the largest change in \file{vibrotparams} is that of the lowest
-  level of the other well (828~cm$^{-1}$): $-2.4\times10^{-4}$~cm$^{-1}$
-  on $B$. That level belongs to the other conformer;
+  level of the other well (828~cm$^{-1}$, the other conformer):
+  $-2.4\times10^{-4}$~cm$^{-1}$ on $B$. It is not reliable: a separate
+  force field at each of the two minima, with the torsion as a normal
+  mode, gives $-8.1\times10^{-5}$~cm$^{-1}$, close to the difference of
+  the two equilibrium geometries ($-8.3\times10^{-5}$). The change of
+  $B$ with one quantum of the OH stretch in that level, which comes from
+  \texttt{gamma}, is wrong too ($-1.7\times10^{-4}$~cm$^{-1}$, against
+  $-2.1\times10^{-6}$ from the force field of that minimum). See Section~\ref{sec:rot-limits};
 \item at a rotational temperature of 10~K the centre of no band with more
   than 5~km/mol moves by more than 0.006~cm$^{-1}$;
 \item every other file of phases~1, 2a and 2b is the same as without
@@ -533,6 +539,13 @@ in \notes{Sec.~cl:rot:limits}:
   \opt{rotorfield3}~$=1$; their
   higher dipole derivatives and kinetic terms never depend on $\theta$.
   The couplings with a torsion index do, through \opt{rotorfile};
+\item with two inequivalent wells, the rotational constants of the levels
+  in the well far from the reference geometry, and the \texttt{gamma} of
+  the other modes with those levels, are not reliable (the
+  1-hydroxypyrene cation in Section~\ref{sec:rot-read}, without
+  \opt{rotorfield}; not tested with it). For that conformer, compute a
+  force field at its own minimum and run \opt{vibrot}~$=1$ on it with the
+  torsion as a normal mode;
 \item of the second-order dipole of the rotor only the constant part
   between the levels is included (\opt{rotormu2}); the parts that depend
   on the populations of the other modes are left out, so the torsional
